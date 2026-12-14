@@ -30,3 +30,14 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | 18:10 | Power Apps (éditeur de grille) | Données de test : 3 clients, 6 ressources, 4 projets, 8 tâches | Vérifiées à l'écran. Une date mal lue (format MM/JJ de la grille) corrigée avec le calendrier |
 | 18:30 | Power Apps (éditeur de grille) | 8 saisies de temps couvrant tous les statuts (Brouillon, Soumis, Approuvé, Rejeté, Facturé) | Détail dans `dataverse/configuration/donnees-test.md` |
 | 18:37 | Power Apps > Solutions | Publication des personnalisations puis export **non géré** de la solution (version 1.0.0.1) | `GestionDesTemps_1_0_0_1.zip` (32 Ko) ajouté dans `dataverse/solution/`, avec sa version décompressée |
+| 18:40 | GitHub | Branche `dataverse/logique`, Issue #6 passée en « En cours » | |
+| ~18:50 | Power Apps | Colonne Heures de Saisie de temps : minimum 0,25, maximum 12 (RG01, RG02) | Enregistré |
+| ~19:30 | Concepteur de règles métier | Règle **RG05 Commentaire obligatoire si rejet**, portée Entité | Activée |
+| ~20:50 | Concepteur de règles métier | Règle **RG03 Verrouillage hors Brouillon ou Rejete** : 6 champs verrouillés si Soumis, Approuvé ou Facturé | Activée. Une copie créée par erreur reste désactivée |
+| ~21:00 | Power Apps | Projet : colonne cumul **Heures consommées** (somme des heures Approuvé + Facturé) et colonne calculée **Pourcentage budget** | Enregistrées |
+| ~21:03 | Power Apps (formulaires) | Colonnes métier ajoutées aux formulaires principaux Projet et Saisie de temps, puis publication | Nécessaire pour que les règles agissent dans le formulaire |
+| 21:06 | Dataverse (formulaire Projet) | Test : Recalculer sur « Refonte du site web » | 19,00 h et 9,50 % : conformes aux données de test |
+| ~21:08 | Dataverse (formulaire Saisie) | Tests RG03 (TPS-0001 Approuvé : champs verrouillés) et RG05 (TPS-0007 : Rejeté sans commentaire refusé) | Conformes. TPS-0007 remise en Brouillon, sans modification |
+| ~21:10 | Power Apps (vues) | Vue publique **Rentabilité projet** sur Projet | Publiée. Détail et calcul de la marge dans `dataverse/configuration/logique-metier.md` |
+
+> Les heures précédées de « ~ » sont approximatives, notées après coup.
