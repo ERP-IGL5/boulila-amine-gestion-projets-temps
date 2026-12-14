@@ -50,3 +50,36 @@ Le cumul des heures consommées et le pourcentage du budget sont ajoutés à l'�
 | Projet | `tps_projet` | Recherche → Projet, obligatoire |
 | Heures prévues | `tps_heuresprevues` | Décimal |
 | Facturable | `tps_facturable` | Oui/non (défaut : Oui) |
+
+## Saisie de temps — `tps_saisietemps`
+
+Nom pluriel : « Saisies de temps ».
+
+| Colonne | Nom logique | Type |
+|---|---|---|
+| Numéro (principale) | `tps_name` | Numérotation automatique `TPS-{SEQNUM:4}` (TPS-0001) |
+| Ressource | `tps_ressource` | Recherche → Ressource, obligatoire |
+| Projet | `tps_projet` | Recherche → Projet, obligatoire |
+| Tâche | `tps_tache` | Recherche → Tâche (`tps_tache`), obligatoire |
+| Date | `tps_date` | Date uniquement, obligatoire |
+| Heures | `tps_heures` | Décimal, obligatoire |
+| Description | `tps_description` | Texte (100) |
+| Facturable | `tps_facturable` | Oui/non (défaut : Oui) |
+| Statut | `tps_statut` | Choix local, voir ci-dessous |
+| Approbateur | `tps_approbateur` | Recherche → Utilisateur (`systemuser`) |
+| Date de décision | `tps_datededecision` | Date et heure |
+| Commentaire | `tps_commentaire` | Texte (250) — motif de rejet |
+
+Valeurs de `tps_statut` :
+
+| Libellé | Valeur |
+|---|---|
+| Brouillon (défaut) | 932870000 |
+| Soumis | 932870001 |
+| Approuvé | 932870002 |
+| Rejeté | 932870003 |
+| Facturé | 932870004 |
+
+À ne pas confondre avec la colonne système `statecode` (Actif/Inactif), dont le libellé est aussi « Statut ». Les contrôles de saisie (heures entre 0 et 24, cohérence tâche/projet, verrouillage après soumission) sont des règles métier de l'Issue #6.
+
+La recherche « Tâche » pointe vers la table personnalisée `tps_tache`, et non vers la table système `task` qui porte le même libellé.
