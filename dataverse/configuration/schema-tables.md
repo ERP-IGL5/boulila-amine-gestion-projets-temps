@@ -41,3 +41,12 @@ Les colonnes Devise ajoutent automatiquement `transactioncurrencyid`, `exchanger
 | Statut du projet | `tps_statutduprojet` | Choix local : En cours (932870000, défaut), Suspendu (932870001), Clôturé (932870002) |
 
 Le cumul des heures consommées et le pourcentage du budget sont ajoutés à l'étape « Logique métier » (Issue #6).
+
+## Tâche — `tps_tache`
+
+| Colonne | Nom logique | Type |
+|---|---|---|
+| Nom de la tâche (principale) | `tps_name` | Texte (850), obligatoire |
+| Projet | `tps_projet` | Recherche → Projet, obligatoire |
+| Heures prévues | `tps_heuresprevues` | Décimal |
+| Facturable | `tps_facturable` | Oui/non (défaut : Oui) |

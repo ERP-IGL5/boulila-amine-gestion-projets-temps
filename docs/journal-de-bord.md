@@ -25,3 +25,4 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | 17:37 | GitHub | Branche `dataverse/tables`, Issue #5 passée en « En cours » | |
 | 17:44 | Power Apps (make.powerapps.com) | Tables **Client** (email, téléphone, adresse) et **Ressource** (utilisateur, email, fonction, taux facturé, coût horaire, actif) créées dans la solution | Schéma noté dans `dataverse/configuration/schema-tables.md` |
 | 17:50 | Power Apps | Table **Projet** : numéro auto PRJ-0001, recherches Client et Chef de projet (Ressource), dates, budget en heures, choix Statut du projet (En cours / Suspendu / Clôturé) | |
+| 17:53 | Power Apps | Table **Tâche** : recherche Projet (obligatoire), heures prévues, facturable. Un clic décalé a ouvert la colonne système « Division propriétaire » : panneau fermé sans enregistrer | Aucune modification système |
