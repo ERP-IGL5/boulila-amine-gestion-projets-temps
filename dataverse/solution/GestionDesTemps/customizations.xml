@@ -2287,6 +2287,47 @@
                 <Description description="" languagecode="1036" />
               </Descriptions>
             </attribute>
+            <attribute PhysicalName="tps_Heuresconsommees">
+              <Type>decimal</Type>
+              <Name>tps_heuresconsommees</Name>
+              <LogicalName>tps_heuresconsommees</LogicalName>
+              <RequiredLevel>none</RequiredLevel>
+              <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+              <ImeMode>auto</ImeMode>
+              <ValidForUpdateApi>0</ValidForUpdateApi>
+              <ValidForReadApi>1</ValidForReadApi>
+              <ValidForCreateApi>0</ValidForCreateApi>
+              <IsCustomField>1</IsCustomField>
+              <IsAuditEnabled>0</IsAuditEnabled>
+              <IsSecured>0</IsSecured>
+              <IntroducedVersion>1.0.0.1</IntroducedVersion>
+              <IsCustomizable>1</IsCustomizable>
+              <IsRenameable>1</IsRenameable>
+              <CanModifySearchSettings>1</CanModifySearchSettings>
+              <CanModifyRequirementLevelSettings>1</CanModifyRequirementLevelSettings>
+              <CanModifyAdditionalSettings>1</CanModifyAdditionalSettings>
+              <SourceType>2</SourceType>
+              <IsGlobalFilterEnabled>0</IsGlobalFilterEnabled>
+              <IsSortableEnabled>0</IsSortableEnabled>
+              <CanModifyGlobalFilterSettings>1</CanModifyGlobalFilterSettings>
+              <CanModifyIsSortableSettings>1</CanModifyIsSortableSettings>
+              <IsDataSourceSecret>0</IsDataSourceSecret>
+              <AutoNumberFormat></AutoNumberFormat>
+              <IsSearchable>0</IsSearchable>
+              <IsFilterable>0</IsFilterable>
+              <IsRetrievable>0</IsRetrievable>
+              <IsLocalizable>0</IsLocalizable>
+              <MinValue>-100000000000</MinValue>
+              <MaxValue>100000000000</MaxValue>
+              <Accuracy>2</Accuracy>
+              <displaynames>
+                <displayname description="Heures consommées" languagecode="1036" />
+              </displaynames>
+              <Descriptions>
+                <Description description="Cumul des heures des saisies Approuvées et Facturées du projet (BF08, RG06)." languagecode="1036" />
+              </Descriptions>
+              <FormulaDefinitionFileName>/Formulas/tps_projet-tps_heuresconsommees.xaml</FormulaDefinitionFileName>
+            </attribute>
             <attribute PhysicalName="tps_Name">
               <Type>nvarchar</Type>
               <Name>tps_name</Name>
@@ -2368,6 +2409,47 @@
               <Descriptions>
                 <Description description="" languagecode="1036" />
               </Descriptions>
+            </attribute>
+            <attribute PhysicalName="tps_Pourcentagebudget">
+              <Type>decimal</Type>
+              <Name>tps_pourcentagebudget</Name>
+              <LogicalName>tps_pourcentagebudget</LogicalName>
+              <RequiredLevel>none</RequiredLevel>
+              <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+              <ImeMode>auto</ImeMode>
+              <ValidForUpdateApi>0</ValidForUpdateApi>
+              <ValidForReadApi>1</ValidForReadApi>
+              <ValidForCreateApi>0</ValidForCreateApi>
+              <IsCustomField>1</IsCustomField>
+              <IsAuditEnabled>0</IsAuditEnabled>
+              <IsSecured>0</IsSecured>
+              <IntroducedVersion>1.0.0.1</IntroducedVersion>
+              <IsCustomizable>1</IsCustomizable>
+              <IsRenameable>1</IsRenameable>
+              <CanModifySearchSettings>1</CanModifySearchSettings>
+              <CanModifyRequirementLevelSettings>1</CanModifyRequirementLevelSettings>
+              <CanModifyAdditionalSettings>1</CanModifyAdditionalSettings>
+              <SourceType>1</SourceType>
+              <IsGlobalFilterEnabled>0</IsGlobalFilterEnabled>
+              <IsSortableEnabled>0</IsSortableEnabled>
+              <CanModifyGlobalFilterSettings>1</CanModifyGlobalFilterSettings>
+              <CanModifyIsSortableSettings>1</CanModifyIsSortableSettings>
+              <IsDataSourceSecret>0</IsDataSourceSecret>
+              <AutoNumberFormat></AutoNumberFormat>
+              <IsSearchable>0</IsSearchable>
+              <IsFilterable>0</IsFilterable>
+              <IsRetrievable>0</IsRetrievable>
+              <IsLocalizable>0</IsLocalizable>
+              <MinValue>-100000000000</MinValue>
+              <MaxValue>100000000000</MaxValue>
+              <Accuracy>2</Accuracy>
+              <displaynames>
+                <displayname description="Pourcentage budget" languagecode="1036" />
+              </displaynames>
+              <Descriptions>
+                <Description description="% du budget consommé = Heures consommées / Budget en heures x 100." languagecode="1036" />
+              </Descriptions>
+              <FormulaDefinitionFileName>/Formulas/tps_projet-tps_pourcentagebudget.xaml</FormulaDefinitionFileName>
             </attribute>
             <attribute PhysicalName="tps_ProjetId">
               <Type>primarykey</Type>
@@ -2756,7 +2838,7 @@
             <IntroducedVersion>1.0</IntroducedVersion>
             <FormPresentation>1</FormPresentation>
             <FormActivationState>1</FormActivationState>
-            <form>
+            <form headerdensity="HighWithControls">
               <tabs>
                 <tab verticallayout="true" id="{2392fd56-07e4-4667-9d87-4117f3131a37}" IsUserDefined="1">
                   <labels>
@@ -2786,6 +2868,70 @@
                                 <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
                               </cell>
                             </row>
+                            <row>
+                              <cell id="{edace94b-769a-4fc6-a642-f46be71355c8}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Client" languagecode="1036" />
+                                </labels>
+                                <control id="tps_client" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="tps_client" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{548c3988-460b-46de-b9c1-c92b481b5baa}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Chef de projet" languagecode="1036" />
+                                </labels>
+                                <control id="tps_chefdeprojet" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="tps_chefdeprojet" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{07a8b656-35d0-453d-8063-b21578e5bd5f}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Date de début" languagecode="1036" />
+                                </labels>
+                                <control id="tps_datededebut" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="tps_datededebut" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{a13151de-e752-4428-aaba-7251749f1812}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Date de fin prévue" languagecode="1036" />
+                                </labels>
+                                <control id="tps_datedefinprevue" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="tps_datedefinprevue" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{417bafa7-e7db-4e7e-98db-4dea971f908f}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Budget en heures" languagecode="1036" />
+                                </labels>
+                                <control id="tps_budgetenheures" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="tps_budgetenheures" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{ddbf4f12-f0d6-482f-93ca-32850f69c275}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Statut du projet" languagecode="1036" />
+                                </labels>
+                                <control id="tps_statutduprojet" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="tps_statutduprojet" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{2bad0aff-0345-4bf6-96b0-edd37ff4fc68}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Heures consommées" languagecode="1036" />
+                                </labels>
+                                <control id="tps_heuresconsommees" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="tps_heuresconsommees" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{9126eb4d-5485-4c32-b882-1f51d4e2a2cc}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Pourcentage budget" languagecode="1036" />
+                                </labels>
+                                <control id="tps_pourcentagebudget" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="tps_pourcentagebudget" disabled="false" />
+                              </cell>
+                            </row>
                           </rows>
                         </section>
                       </sections>
@@ -2793,6 +2939,51 @@
                   </columns>
                 </tab>
               </tabs>
+              <header id="{158f27f5-8e62-4070-b831-3984e5dbcc35}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+                <rows>
+                  <row>
+                    <cell id="{0db0c98e-2b84-49c0-b15e-bbb6369eb8ef}" showlabel="false">
+                      <labels>
+                        <label description="" languagecode="1036" />
+                      </labels>
+                    </cell>
+                    <cell id="{9bd0b669-6f6d-4319-93ff-fbf5ee8df33c}" showlabel="false">
+                      <labels>
+                        <label description="" languagecode="1036" />
+                      </labels>
+                    </cell>
+                    <cell id="{625a4784-a47b-453f-8bf6-1667ecf1050d}" showlabel="false">
+                      <labels>
+                        <label description="" languagecode="1036" />
+                      </labels>
+                    </cell>
+                  </row>
+                </rows>
+              </header>
+              <footer id="{d499f989-1819-4dc5-9094-694a73bbe043}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+                <rows>
+                  <row>
+                    <cell id="{034bd3f3-af5e-483a-98a4-f86f937c3554}" showlabel="false">
+                      <labels>
+                        <label description="" languagecode="1036" />
+                      </labels>
+                    </cell>
+                    <cell id="{173b6b59-7ce2-4b0a-bd30-af616452cae4}" showlabel="false">
+                      <labels>
+                        <label description="" languagecode="1036" />
+                      </labels>
+                    </cell>
+                    <cell id="{ff0e1f7c-1181-4366-9986-8e198b437d24}" showlabel="false">
+                      <labels>
+                        <label description="" languagecode="1036" />
+                      </labels>
+                    </cell>
+                  </row>
+                </rows>
+              </footer>
+              <DisplayConditions Order="0" FallbackForm="true">
+                <Everyone />
+              </DisplayConditions>
             </form>
             <IsCustomizable>1</IsCustomizable>
             <CanBeDeleted>1</CanBeDeleted>
@@ -2938,6 +3129,49 @@
             <LocalizedNames>
               <LocalizedName description="Projets inactifs" languagecode="1036" />
             </LocalizedNames>
+          </savedquery>
+          <savedquery>
+            <IsCustomizable>1</IsCustomizable>
+            <CanBeDeleted>1</CanBeDeleted>
+            <isquickfindquery>0</isquickfindquery>
+            <isprivate>0</isprivate>
+            <isdefault>0</isdefault>
+            <savedqueryid>{0d1c49ae-faf7-f111-a2d0-0022488766d9}</savedqueryid>
+            <layoutxml>
+              <grid name="resultset" jump="tps_name" select="1" icon="1" preview="1">
+                <row name="result" id="tps_projetid">
+                  <cell name="tps_name" width="200" />
+                  <cell name="tps_client" width="100" />
+                  <cell name="tps_chefdeprojet" width="121" />
+                  <cell name="tps_budgetenheures" width="138" />
+                  <cell name="tps_heuresconsommees" width="156" />
+                  <cell name="tps_pourcentagebudget" width="151" />
+                  <cell name="tps_statutduprojet" width="127" />
+                </row>
+              </grid>
+            </layoutxml>
+            <querytype>0</querytype>
+            <fetchxml>
+              <fetch version="1.0" output-format="xml-platform" mapping="logical">
+                <entity name="tps_projet">
+                  <attribute name="tps_name" />
+                  <attribute name="tps_projetid" />
+                  <attribute name="tps_client" />
+                  <attribute name="tps_chefdeprojet" />
+                  <attribute name="tps_budgetenheures" />
+                  <attribute name="tps_heuresconsommees" />
+                  <attribute name="tps_pourcentagebudget" />
+                  <attribute name="tps_statutduprojet" />
+                </entity>
+              </fetch>
+            </fetchxml>
+            <IntroducedVersion>1.0.0.1</IntroducedVersion>
+            <LocalizedNames>
+              <LocalizedName description="Rentabilité projet" languagecode="1036" />
+            </LocalizedNames>
+            <Descriptions>
+              <Description description="Budget en heures, heures consommées (Approuvé + Facturé) et pourcentage du budget par projet." languagecode="1036" />
+            </Descriptions>
           </savedquery>
           <savedquery>
             <IsCustomizable>1</IsCustomizable>
@@ -5718,8 +5952,8 @@
               <IsFilterable>0</IsFilterable>
               <IsRetrievable>0</IsRetrievable>
               <IsLocalizable>0</IsLocalizable>
-              <MinValue>-100000000000</MinValue>
-              <MaxValue>100000000000</MaxValue>
+              <MinValue>0.25</MinValue>
+              <MaxValue>12</MaxValue>
               <Accuracy>2</Accuracy>
               <displaynames>
                 <displayname description="Heures" languagecode="1036" />
@@ -6287,7 +6521,7 @@
             <IntroducedVersion>1.0</IntroducedVersion>
             <FormPresentation>1</FormPresentation>
             <FormActivationState>1</FormActivationState>
-            <form>
+            <form headerdensity="HighWithControls">
               <tabs>
                 <tab verticallayout="true" id="{77bc11e7-ca83-4a24-9f08-646e67cf9fd6}" IsUserDefined="1">
                   <labels>
@@ -6317,6 +6551,94 @@
                                 <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
                               </cell>
                             </row>
+                            <row>
+                              <cell id="{cdd31fef-b4ba-4f67-b41a-97213345cb5d}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Ressource" languagecode="1036" />
+                                </labels>
+                                <control id="tps_ressource" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="tps_ressource" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{6de1e713-23b1-41e4-92b4-098410cdc608}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Projet" languagecode="1036" />
+                                </labels>
+                                <control id="tps_projet" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="tps_projet" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{6fb3086a-0197-4ee5-84db-d6e98fcf0539}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Tâche" languagecode="1036" />
+                                </labels>
+                                <control id="tps_tache" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="tps_tache" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{ca622dcf-1eb6-4afc-a974-1c2a5e7d4b93}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Date" languagecode="1036" />
+                                </labels>
+                                <control id="tps_date" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="tps_date" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{e354a849-aba9-4967-a746-71c53b582b6e}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Heures" languagecode="1036" />
+                                </labels>
+                                <control id="tps_heures" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="tps_heures" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{636b9c18-2994-4ba8-b7ec-5b9262b222a6}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Description" languagecode="1036" />
+                                </labels>
+                                <control id="tps_description" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="tps_description" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{617a2fba-977a-4a45-b6c0-57c93bfa3d10}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Facturable" languagecode="1036" />
+                                </labels>
+                                <control id="tps_facturable" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="tps_facturable" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{d63b2384-3c28-4c8a-9f87-536bd54c6eef}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Statut" languagecode="1036" />
+                                </labels>
+                                <control id="tps_statut" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="tps_statut" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{9ceec7c5-4816-457c-a236-d426d7f3c70b}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Commentaire" languagecode="1036" />
+                                </labels>
+                                <control id="tps_commentaire" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="tps_commentaire" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{1ce460ca-d97e-4d76-a0c4-961d1a957b7d}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Approbateur" languagecode="1036" />
+                                </labels>
+                                <control id="tps_approbateur" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="tps_approbateur" disabled="false" />
+                              </cell>
+                            </row>
+                            <row>
+                              <cell id="{109e6cf6-ec7a-49db-ac40-008f08ebd6da}" locklevel="0" colspan="1" rowspan="1">
+                                <labels>
+                                  <label description="Date de décision" languagecode="1036" />
+                                </labels>
+                                <control id="tps_datededecision" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="tps_datededecision" disabled="false" />
+                              </cell>
+                            </row>
                           </rows>
                         </section>
                       </sections>
@@ -6324,6 +6646,51 @@
                   </columns>
                 </tab>
               </tabs>
+              <header id="{d824d355-e808-4e24-b139-2fc130e07815}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+                <rows>
+                  <row>
+                    <cell id="{adbbf32c-d2e5-4f8b-9434-cecc0ae057e2}" showlabel="false">
+                      <labels>
+                        <label description="" languagecode="1036" />
+                      </labels>
+                    </cell>
+                    <cell id="{06730387-a4c0-491d-b34d-2f1b76493b08}" showlabel="false">
+                      <labels>
+                        <label description="" languagecode="1036" />
+                      </labels>
+                    </cell>
+                    <cell id="{ab630eda-0af6-4e5a-9315-79357964dde3}" showlabel="false">
+                      <labels>
+                        <label description="" languagecode="1036" />
+                      </labels>
+                    </cell>
+                  </row>
+                </rows>
+              </header>
+              <footer id="{a52e1841-c2ae-4fae-8f3a-ea522f94f86c}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+                <rows>
+                  <row>
+                    <cell id="{724594a8-67f8-415d-a71f-4d71bca12dfc}" showlabel="false">
+                      <labels>
+                        <label description="" languagecode="1036" />
+                      </labels>
+                    </cell>
+                    <cell id="{d017d3da-cbe8-499e-a180-9aa272bf6ed4}" showlabel="false">
+                      <labels>
+                        <label description="" languagecode="1036" />
+                      </labels>
+                    </cell>
+                    <cell id="{60733945-a1af-4950-b28c-ab19090bdadf}" showlabel="false">
+                      <labels>
+                        <label description="" languagecode="1036" />
+                      </labels>
+                    </cell>
+                  </row>
+                </rows>
+              </footer>
+              <DisplayConditions Order="0" FallbackForm="true">
+                <Everyone />
+              </DisplayConditions>
             </form>
             <IsCustomizable>1</IsCustomizable>
             <CanBeDeleted>1</CanBeDeleted>
@@ -8027,7 +8394,101 @@
     </Entity>
   </Entities>
   <Roles></Roles>
-  <Workflows></Workflows>
+  <Workflows>
+    <Workflow WorkflowId="{bb219822-f8f7-f111-a2d0-0022488766d9}" Name="RG05 Commentaire obligatoire si rejet" Description="Refuse l'enregistrement d'une saisie au statut Rejeté sans commentaire. Portée Entité : s'applique aussi côté serveur (API, flux).">
+      <XamlFileName>/Workflows/RG05Commentaireobligatoiresirejet-BB219822-F8F7-F111-A2D0-0022488766D9.xaml</XamlFileName>
+      <Type>1</Type>
+      <Subprocess>0</Subprocess>
+      <Category>2</Category>
+      <Mode>1</Mode>
+      <Scope>4</Scope>
+      <OnDemand>0</OnDemand>
+      <TriggerOnCreate>0</TriggerOnCreate>
+      <TriggerOnDelete>0</TriggerOnDelete>
+      <AsyncAutodelete>0</AsyncAutodelete>
+      <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+      <StateCode>1</StateCode>
+      <StatusCode>2</StatusCode>
+      <RunAs>1</RunAs>
+      <IsTransacted>1</IsTransacted>
+      <IntroducedVersion>1.0.0.1</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <BusinessProcessType>0</BusinessProcessType>
+      <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+      <ProcessTriggerScope>2</ProcessTriggerScope>
+      <ModernFlowType>0</ModernFlowType>
+      <PrimaryEntity>tps_SaisieTemps</PrimaryEntity>
+      <LocalizedNames>
+        <LocalizedName languagecode="1036" description="RG05 Commentaire obligatoire si rejet" />
+      </LocalizedNames>
+      <Descriptions>
+        <Description languagecode="1036" description="Refuse l'enregistrement d'une saisie au statut Rejeté sans commentaire. Portée Entité : s'applique aussi côté serveur (API, flux)." />
+      </Descriptions>
+      <labels>
+        <steplabels id="{74b0480f-efde-4a93-ae1e-b26882dc19ed}" />
+      </labels>
+    </Workflow>
+    <Workflow WorkflowId="{44060fa8-f8f7-f111-a2d0-0022488766d9}" Name="RG03 Verrouillage hors Brouillon ou Rejete" Description="Une saisie Soumise, Approuvée ou Facturée n'est plus modifiable dans les formulaires : Ressource, Projet, Tâche, Date, Heures et Description sont verrouillés.">
+      <XamlFileName>/Workflows/RG03VerrouillagehorsBrouillonouRejete-44060FA8-F8F7-F111-A2D0-0022488766D9.xaml</XamlFileName>
+      <Type>1</Type>
+      <Subprocess>0</Subprocess>
+      <Category>2</Category>
+      <Mode>1</Mode>
+      <Scope>4</Scope>
+      <OnDemand>0</OnDemand>
+      <TriggerOnCreate>0</TriggerOnCreate>
+      <TriggerOnDelete>0</TriggerOnDelete>
+      <AsyncAutodelete>0</AsyncAutodelete>
+      <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+      <StateCode>1</StateCode>
+      <StatusCode>2</StatusCode>
+      <RunAs>1</RunAs>
+      <IsTransacted>1</IsTransacted>
+      <IntroducedVersion>1.0.0.1</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <BusinessProcessType>0</BusinessProcessType>
+      <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+      <ProcessTriggerScope>1</ProcessTriggerScope>
+      <ModernFlowType>0</ModernFlowType>
+      <PrimaryEntity>tps_SaisieTemps</PrimaryEntity>
+      <LocalizedNames>
+        <LocalizedName languagecode="1036" description="RG03 Verrouillage hors Brouillon ou Rejete" />
+      </LocalizedNames>
+      <Descriptions>
+        <Description languagecode="1036" description="Une saisie Soumise, Approuvée ou Facturée n'est plus modifiable dans les formulaires : Ressource, Projet, Tâche, Date, Heures et Description sont verrouillés." />
+      </Descriptions>
+    </Workflow>
+    <Workflow WorkflowId="{b8b429b0-f8f7-f111-a2d0-0022488766d9}" Name="Copie de RG03 Verrouillage hors Brouillon ou Rejete" Description="Une saisie Soumise, Approuvée ou Facturée n'est plus modifiable dans les formulaires : Ressource, Projet, Tâche, Date, Heures et Description sont verrouillés.">
+      <XamlFileName>/Workflows/CopiedeRG03VerrouillagehorsBrouillonouRejete-B8B429B0-F8F7-F111-A2D0-0022488766D9.xaml</XamlFileName>
+      <Type>1</Type>
+      <Subprocess>0</Subprocess>
+      <Category>2</Category>
+      <Mode>1</Mode>
+      <Scope>4</Scope>
+      <OnDemand>0</OnDemand>
+      <TriggerOnCreate>0</TriggerOnCreate>
+      <TriggerOnDelete>0</TriggerOnDelete>
+      <AsyncAutodelete>0</AsyncAutodelete>
+      <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+      <StateCode>0</StateCode>
+      <StatusCode>1</StatusCode>
+      <RunAs>1</RunAs>
+      <IsTransacted>1</IsTransacted>
+      <IntroducedVersion>1.0.0.1</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <BusinessProcessType>0</BusinessProcessType>
+      <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+      <ProcessTriggerScope>1</ProcessTriggerScope>
+      <ModernFlowType>0</ModernFlowType>
+      <PrimaryEntity>tps_SaisieTemps</PrimaryEntity>
+      <LocalizedNames>
+        <LocalizedName languagecode="1036" description="Copie de RG03 Verrouillage hors Brouillon ou Rejete" />
+      </LocalizedNames>
+      <Descriptions>
+        <Description languagecode="1036" description="Une saisie Soumise, Approuvée ou Facturée n'est plus modifiable dans les formulaires : Ressource, Projet, Tâche, Date, Heures et Description sont verrouillés." />
+      </Descriptions>
+    </Workflow>
+  </Workflows>
   <FieldSecurityProfiles></FieldSecurityProfiles>
   <Templates />
   <EntityMaps />

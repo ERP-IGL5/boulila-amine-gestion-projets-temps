@@ -4,7 +4,7 @@ Back-end de la solution (remplace le dossier `nav/` de l'énoncé, voir le READM
 
 - `solution/` : solution Power Platform exportée, qui contient tables, formulaires, vues, règles métier et rôles de sécurité
   - `GestionDesTemps_x_x_x_x.zip` : fichier à importer (Power Apps > Solutions > Importer la solution)
-  - `GestionDesTemps/` : le même contenu décompressé (XML lisible), pour suivre les changements dans Git
+  - `GestionDesTemps/` : le contenu décompressé de la dernière version (XML lisible), pour suivre les changements dans Git
 - `configuration/` : schéma des tables (`schema-tables.md`), données de test (`donnees-test.md`) et logique métier avec ses tests (`logique-metier.md`)
 
 L'export est **non géré** : la solution reste modifiable après import. La solution est exportée de nouveau à chaque étape importante.
@@ -12,6 +12,7 @@ L'export est **non géré** : la solution reste modifiable après import. La sol
 | Version | Date | Contenu |
 |---|---|---|
 | 1.0.0.1 | 14/12/2026 | 5 tables (Client, Ressource, Projet, Tâche, Saisie de temps) |
+| 1.0.0.2 | 14/12/2026 | Logique métier : bornes des heures, règles RG03 et RG05, cumul et pourcentage du budget, formulaires, vue Rentabilité projet |
 
 ## Objets personnalisés
 

@@ -39,5 +39,6 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | 21:06 | Dataverse (formulaire Projet) | Test : Recalculer sur « Refonte du site web » | 19,00 h et 9,50 % : conformes aux données de test |
 | ~21:08 | Dataverse (formulaire Saisie) | Tests RG03 (TPS-0001 Approuvé : champs verrouillés) et RG05 (TPS-0007 : Rejeté sans commentaire refusé) | Conformes. TPS-0007 remise en Brouillon, sans modification |
 | ~21:10 | Power Apps (vues) | Vue publique **Rentabilité projet** sur Projet | Publiée. Détail et calcul de la marge dans `dataverse/configuration/logique-metier.md` |
+| 22:26 | Power Apps > Solutions | Publication des personnalisations puis export **non géré** de la solution (version 1.0.0.2) | `GestionDesTemps_1_0_0_2.zip` (45 Ko) ajouté dans `dataverse/solution/`. Le dossier décompressé passe à la 1.0.0.2 |
 
 > Les heures précédées de « ~ » sont approximatives, notées après coup.
