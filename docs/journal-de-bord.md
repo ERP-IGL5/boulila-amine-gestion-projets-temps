@@ -1,0 +1,22 @@
+# Journal de bord
+
+Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, résultat.
+
+## 14/12/2026
+
+| Heure | Outil | Action | Résultat |
+|---|---|---|---|
+| 15:45 | Git | Premier commit du dépôt | Dépôt initialisé |
+| 16:00 | GitHub | Structure du dépôt, README, cahier des charges (PR #1) | Fusionnée |
+| 16:30 | GitHub Projects | Kanban « Suivi du projet » : 5 colonnes, champ Date limite, jalon « Remise du projet » | Kanban prêt |
+| 16:40 | GitHub | Issues #2 à #13, une par étape | Rangées dans le Kanban |
+| 16:50 | GitHub | Plan d'exécution (PR #14, ferme #2) | Fusionnée |
+| 17:10 | GitHub | Choix de Dataverse à la place de NAV : README, cahier des charges, plan (PR #15) ; Issues #3, #5 à #8 adaptées | Fusionnée |
+| 17:20 | Power Apps | Connexion avec le compte étudiant | Accès OK. Environnement par défaut « Microsoft (default) » sans Dataverse (mention « Upgrade ») |
+| 17:24 | GitHub | Issue #3 passée en « En cours » | |
+| 17:28 | Centre d'admin Power Platform | Tentative de création d'un environnement « Développeur » | Impossible : type désactivé par l'école. Types proposés : Production, Version d'évaluation, Bac à sable |
+| 17:30 | Centre d'admin Power Platform | Création de l'environnement **Gestion des temps - Dev** : type Version d'évaluation, région Europe, Dataverse activé, français, devise TND, groupe de sécurité « Aucun » | Création lancée. L'essai dure 30 jours (prolongeable une fois) : exporter régulièrement la solution sur GitHub |
+| 17:32 | Centre d'admin Power Platform | Vérification de l'environnement | Créé, Dataverse : Oui, région Europe |
+| 17:34 | Power Apps | Passage à l'environnement **Gestion des temps - Dev** | OK |
+| 17:35 | Power Apps > Solutions | Création de l'éditeur **Amine Boulila** (nom `AmineBoulila`, préfixe `tps`, préfixe de choix 93287) | OK : les objets seront nommés `tps_…` |
+| 17:36 | Power Apps > Solutions | Création de la solution **Gestion des temps** (nom `GestionDesTemps`, version 1.0.0.0), définie comme solution préférée | OK : tous les nouveaux composants y seront ajoutés |
