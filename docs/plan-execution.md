@@ -1,5 +1,6 @@
 # Plan d'exécution
 
+**Back-end :** Microsoft Dataverse (à la place de Dynamics NAV, voir README § 3)
 **Démarrage :** 14/12/2026  **Remise :** 15/12/2026
 
 Le délai est très court. Le plan vise d'abord le **minimum exigé par l'énoncé**, puis les bonus seulement s'il reste du temps.
@@ -10,11 +11,11 @@ Chaque étape correspond à une Issue du Kanban **Suivi du projet - Gestion de p
 | # | Étape | Priorité | Durée estimée | Branche |
 |---|---|---|---|---|
 | 1 | Kanban et Issues | Obligatoire | 30 min | — |
-| 2 | Vérification de l'environnement et test de connexion | Bloquant | 1 h | — |
+| 2 | Vérification de l'environnement Power Platform / Dataverse | Bloquant | 30 min | — |
 | 3 | Modélisation (cas d'utilisation, BPMN) | Obligatoire | 1 h | `docs/modelisation` |
-| 4 | Paramétrage NAV et données de test | Obligatoire | 1 h | `nav/parametrage` |
-| 5 | Développement NAV (Table, Pages, Codeunit, Report) | Obligatoire | 3 h | `nav/objets` |
-| 6 | Rôles, permissions et Web Services | Obligatoire | 45 min | `nav/securite-webservices` |
+| 4 | Tables Dataverse et données de test | Obligatoire | 1 h 30 | `dataverse/tables` |
+| 5 | Logique métier Dataverse (règles, cumuls, rapport) | Obligatoire | 2 h | `dataverse/logique` |
+| 6 | Rôles de sécurité et API Web OData | Obligatoire | 45 min | `dataverse/securite` |
 | 7 | Application Power Apps (5 écrans) | Obligatoire | 3 h | `powerapps/application` |
 | 8 | Flux Power Automate (3 à 4 flux) | Obligatoire | 2 h | `powerautomate/flux` |
 | 9 | Tests de bout en bout | Obligatoire | 45 min | `tests/scenarios` |
@@ -29,38 +30,40 @@ Chaque étape correspond à une Issue du Kanban **Suivi du projet - Gestion de p
 **À faire :** créer le projet GitHub avec les colonnes Backlog, À faire, En cours, En revue, Terminé ; une Issue par étape avec une description et une date limite.
 **Résultat :** chaque Pull Request ferme son Issue (`Closes #n`).
 
-### 2. Vérification de l'environnement et test de connexion
-**But :** éliminer le plus gros risque avant de développer.
+### 2. Vérification de l'environnement Power Platform / Dataverse
+**But :** confirmer l'accès avant de développer.
 **À faire :**
-- vérifier que NAV est installé et accessible (client Windows ou Web, environnement de développement C/AL ou AL) ;
-- vérifier l'accès à un environnement Power Platform (Power Apps, Power Automate) ;
-- publier une page de test en Web Service OData et l'appeler depuis un navigateur ;
-- choisir la méthode de connexion : passerelle de données locale + connecteur personnalisé, ou source intermédiaire SharePoint justifiée.
+- se connecter à make.powerapps.com et make.powerautomate.com avec le compte scolaire ;
+- si besoin, activer le Power Apps Developer Plan pour obtenir un environnement avec Dataverse ;
+- créer une solution « Gestion des temps » avec l'éditeur `tps`.
 
-**Résultat :** la décision d'architecture est notée dans le README.
+**Résultat :** environnement prêt, choix de Dataverse justifié dans le README.
 
 ### 3. Modélisation
 **But :** montrer l'analyse du processus (critère « Pertinence de l'analyse »).
 **À faire :** diagramme de cas d'utilisation (3 acteurs), diagramme BPMN du circuit Brouillon → Soumis → Approuvé / Rejeté → Facturé, modèle de données.
 **Résultat :** images et sources dans `docs/diagrammes/`.
 
-### 4. Paramétrage NAV
-**But :** montrer l'usage des modules standards.
-**À faire :** séries de numéros `PRJ-` et `TPS-`, 3 clients, 6 ressources avec prix horaires, 4 projets avec tâches et budgets, modèle de journal projet.
-**Résultat :** captures et description dans `nav/configuration/`.
-
-### 5. Développement NAV
-**But :** les 3 objets personnalisés minimum (5 prévus).
+### 4. Tables Dataverse et données de test
+**But :** créer le modèle de données (équivalent des objets « Table » de NAV).
 **À faire :**
-- Table 50100 « Saisie de temps » avec contrôles (RG01, RG02, RG03, RG08) ;
-- Page 50100 « Liste des saisies » et Page 50101 « Fiche saisie » ;
-- Codeunit 50100 « Gestion temps » : `Soumettre`, `Approuver` (crée et valide la ligne du journal projet), `Rejeter`, `VerifierBudget` ;
-- Report 50100 « Rentabilité projet ».
+- tables Client, Ressource, Projet, Tâche, Saisie de temps, avec leurs relations ;
+- numérotation automatique `PRJ-0001` et `TPS-0001` ;
+- choix Statut (Brouillon, Soumis, Approuvé, Rejeté, Facturé) ;
+- formulaires et vues (équivalent des « Pages ») ;
+- données de test : 3 clients, 6 ressources, 4 projets avec tâches et budgets, quelques semaines de saisies.
 
-**Résultat :** objets exportés dans `nav/objets/`.
+**Résultat :** solution exportée dans `dataverse/solution/`, données dans `dataverse/configuration/`.
 
-### 6. Rôles, permissions et Web Services
-**À faire :** jeux de permissions `TPS-EMPLOYE`, `TPS-CHEFPROJET`, `TPS-COMPTABLE` ; 3 utilisateurs de démonstration ; publication OData de la Page 50100, des projets et des ressources.
+### 5. Logique métier Dataverse
+**But :** équivalent de la Codeunit et du Report.
+**À faire :**
+- règles métier : heures entre 0,25 et 12, commentaire obligatoire en cas de rejet, verrouillage hors Brouillon / Rejeté ;
+- colonnes de cumul sur Projet : heures consommées, pourcentage du budget ;
+- rapport « Rentabilité projet » (heures budgétées et réelles, montant facturable, marge).
+
+### 6. Rôles de sécurité et API Web OData
+**À faire :** rôles `TPS Employé` (ses saisies uniquement), `TPS Chef de projet`, `TPS Comptable` ; 3 utilisateurs de démonstration ; test d'une requête OData sur l'API Web Dataverse, documentée dans le README.
 
 ### 7. Power Apps
 **À faire :** écrans Accueil, Mes saisies, Saisie / modification, À valider, Projets ; CRUD complet ; affichage selon le rôle ; mise en page tablette ; contrôles nommés (`galSaisies`, `frmSaisie`, `btnSoumettre`…).

@@ -1,6 +1,6 @@
 # Gestion de projets et des temps passés
 
-> Projet individuel du module ERP (IGL5) : Microsoft Dynamics NAV, Power Apps et Power Automate.
+> Projet individuel du module ERP (IGL5) : Dataverse, Power Apps et Power Automate (Dataverse remplace Dynamics NAV, voir § 3).
 > Auteur : Amine Boulila
 > Données utilisées : **exclusivement fictives**.
 
@@ -9,12 +9,12 @@
 Une entreprise de services fictive, **NovaDev Studio** (agence de développement), facture ses clients au temps passé.
 La solution couvre le cycle complet :
 
-1. l'administrateur crée les clients, les projets, les tâches et les budgets en heures dans NAV ;
+1. l'administrateur crée les clients, les projets, les tâches et les budgets en heures ;
 2. l'employé saisit ses heures dans l'application mobile, puis les soumet ;
 3. le chef de projet approuve ou rejette les heures (avec un commentaire) ;
-4. les heures approuvées sont imputées au projet dans NAV (journal projet) ;
+4. les heures approuvées sont imputées au projet (cumul des heures consommées) ;
 5. le comptable facture les heures approuvées et facturables ;
-6. la direction suit la rentabilité (report NAV et tableau de bord Power BI).
+6. la direction suit la rentabilité (rapport Rentabilité projet et tableau de bord Power BI).
 
 Cycle de vie d'une saisie de temps :
 
@@ -26,39 +26,50 @@ Brouillon ──soumettre──► Soumis ──approuver──► Approuvé ─
 
 ## 2. Rôles
 
-| Rôle | Jeu de permissions NAV | Actions principales |
+| Rôle | Rôle de sécurité Dataverse | Actions principales |
 |---|---|---|
-| Employé | `TPS-EMPLOYE` | Saisir, modifier, supprimer et soumettre ses propres heures |
-| Chef de projet | `TPS-CHEFPROJET` | Approuver ou rejeter les heures de ses projets, suivre l'avancement |
-| Comptable / Admin | `TPS-COMPTABLE` | Gérer clients et projets, facturer, consulter les états |
+| Employé | `TPS Employé` | Saisir, modifier, supprimer et soumettre ses propres heures |
+| Chef de projet | `TPS Chef de projet` | Approuver ou rejeter les heures de ses projets, suivre l'avancement |
+| Comptable / Admin | `TPS Comptable` | Gérer clients et projets, facturer, consulter les états |
 
 ## 3. Architecture
 
+### Choix technique : Dataverse à la place de Dynamics NAV
+
+L'énoncé prévoit Dynamics NAV comme back-end. Ce projet utilise **Microsoft Dataverse**, la base de données métier de la Power Platform (celle sur laquelle reposent Dynamics 365 Sales, Customer Service et Project Operations). Ce choix a déjà été accepté par l'enseignant pour un autre projet du module.
+
+Justification :
+- **intégration native** avec Power Apps, Power Automate et Power BI, sans passerelle de données locale ni connecteur personnalisé ;
+- **API OData v4 native** (API Web Dataverse), qui répond à l'exigence d'exposition par Web Services ;
+- **sécurité par rôles** intégrée (rôles de sécurité, filtrage par propriétaire) ;
+- pas d'installation locale, ce qui rend la solution reproductible par simple import de solution.
+
 ```
-┌──────────────┐      ┌───────────────────────────┐      ┌──────────────────────────┐
-│  Power Apps  │─────►│ Connecteur personnalisé   │─────►│  Web Services OData NAV  │
-│ (Canvas app) │      │ + passerelle de données   │      │  (Pages 50100, Jobs…)    │
-└──────┬───────┘      │   locale (on-premises)    │      └────────────┬─────────────┘
-       │ déclenche    └───────────────────────────┘                   │
-       ▼                          ▲                                   ▼
-┌──────────────┐                  │                      ┌──────────────────────────┐
-│Power Automate│──────────────────┘                      │ Tables NAV : Saisie de   │
-│ (4 flux)     │── emails / Teams / approbations         │ temps, Jobs, Resources…  │
-└──────────────┘                                         └────────────┬─────────────┘
-                                                                      ▼
-                                                         ┌──────────────────────────┐
-                                                         │ Power BI (bonus)         │
-                                                         └──────────────────────────┘
+┌──────────────────┐   connecteur Dataverse   ┌──────────────────────────────┐
+│ Power Apps       │◄────────────────────────►│ Dataverse                    │
+│ (Canvas, 5 écr.) │                          │ Tables : Saisie de temps,    │
+└────────┬─────────┘                          │ Projet, Tâche, Ressource,    │
+         │ déclenche (Soumettre)              │ Client                       │
+         ▼                                    │ Règles métier, rôles de      │
+┌──────────────────┐   connecteur Dataverse   │ sécurité, API Web OData      │
+│ Power Automate   │◄────────────────────────►│                              │
+│ (approbation,    │                          └──────────────┬───────────────┘
+│ notifications,   │── Outlook / Teams                       │
+│ relances)        │                                         ▼
+└──────────────────┘                          ┌──────────────────────────────┐
+                                              │ Power BI : Rentabilité projet│
+                                              └──────────────────────────────┘
 ```
 
 Le schéma définitif sera placé dans `docs/diagrammes/`.
 
 ## 4. Contenu technique
 
-### Dynamics NAV
-- Paramétrage : clients, ressources, projets et tâches, prix horaires, séries de numéros (`PRJ-0001`, `TPS-0001`), journal projet.
-- Objets personnalisés : Table 50100, Pages 50100 et 50101, Codeunit 50100 et Report 50100 (voir [`nav/README.md`](nav/README.md)).
-- Web Services OData publiés pour Power Apps, Power Automate et Power BI.
+### Dataverse
+- Tables personnalisées : Saisie de temps, Projet, Tâche, Ressource, Client (voir [`dataverse/README.md`](dataverse/README.md)).
+- Numérotation automatique (`PRJ-0001`, `TPS-0001`), règles métier, colonnes de cumul (heures consommées / budget).
+- Rôles de sécurité : `TPS Employé`, `TPS Chef de projet`, `TPS Comptable`.
+- Rapport métier « Rentabilité projet ».
 
 ### Power Apps
 Accueil (selon le rôle), Mes saisies, Saisie / modification, À valider, Projets.
@@ -71,7 +82,7 @@ Approbation des heures, notification du résultat, relance hebdomadaire, alerte 
 ```
 ├── README.md
 ├── docs/           cahier des charges, diagrammes, guides
-├── nav/            objets NAV exportés et configuration
+├── dataverse/      solution Dataverse exportée et configuration (remplace nav/)
 ├── powerapps/      application exportée et captures
 ├── powerautomate/  flux exportés et captures
 ├── powerbi/        tableau de bord (bonus)
@@ -83,10 +94,11 @@ Approbation des heures, notification du résultat, relance hebdomadaire, alerte 
 
 _À compléter au fil du projet._
 
-1. NAV : importer les objets de `nav/objets/`, compiler, appliquer la configuration de `nav/configuration/`.
-2. Publier les Web Services (page **Services Web**).
-3. Installer la passerelle de données locale et créer le connecteur personnalisé.
-4. Importer l'application depuis `powerapps/` et les flux depuis `powerautomate/`.
+1. Disposer d'un environnement Power Platform avec Dataverse (par exemple le Power Apps Developer Plan).
+2. Importer la solution `dataverse/solution/*.zip` (**Solutions > Importer**) : tables, application et flux.
+3. Charger les données de test de `dataverse/configuration/`.
+4. Attribuer les rôles de sécurité aux utilisateurs de démonstration.
+5. Activer les flux Power Automate et vérifier leurs connexions (Dataverse, Outlook / Teams).
 
 ## 7. Comptes de démonstration
 
