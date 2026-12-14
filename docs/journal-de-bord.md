@@ -20,3 +20,5 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | 17:29 | Power Apps | Passage à l'environnement **Gestion des temps - Dev** | OK |
 | 17:30 | Power Apps > Solutions | Création de l'éditeur **Amine Boulila** (nom `AmineBoulila`, préfixe `tps`, préfixe de choix 93287) | OK : les objets seront nommés `tps_…` |
 | 17:30 | Power Apps > Solutions | Création de la solution **Gestion des temps** (nom `GestionDesTemps`, version 1.0.0.0), définie comme solution préférée | OK : tous les nouveaux composants y seront ajoutés |
+| 17:33 | GitHub | Issue #4 passée en « En cours » | |
+| 17:35 | Mermaid | Diagramme de cas d'utilisation, BPMN du circuit de validation, processus planifiés, cycle de vie, modèle de données (`docs/diagrammes/`) | Prêt pour la création des tables |
