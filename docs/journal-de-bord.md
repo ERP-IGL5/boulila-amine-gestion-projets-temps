@@ -14,9 +14,9 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | 17:10 | GitHub | Choix de Dataverse à la place de NAV : README, cahier des charges, plan (PR #15) ; Issues #3, #5 à #8 adaptées | Fusionnée |
 | 17:20 | Power Apps | Connexion avec le compte étudiant | Accès OK. Environnement par défaut « Microsoft (default) » sans Dataverse (mention « Upgrade ») |
 | 17:24 | GitHub | Issue #3 passée en « En cours » | |
-| 17:28 | Centre d'admin Power Platform | Tentative de création d'un environnement « Développeur » | Impossible : type désactivé par l'école. Types proposés : Production, Version d'évaluation, Bac à sable |
-| 17:30 | Centre d'admin Power Platform | Création de l'environnement **Gestion des temps - Dev** : type Version d'évaluation, région Europe, Dataverse activé, français, devise TND, groupe de sécurité « Aucun » | Création lancée. L'essai dure 30 jours (prolongeable une fois) : exporter régulièrement la solution sur GitHub |
-| 17:32 | Centre d'admin Power Platform | Vérification de l'environnement | Créé, Dataverse : Oui, région Europe |
-| 17:34 | Power Apps | Passage à l'environnement **Gestion des temps - Dev** | OK |
-| 17:35 | Power Apps > Solutions | Création de l'éditeur **Amine Boulila** (nom `AmineBoulila`, préfixe `tps`, préfixe de choix 93287) | OK : les objets seront nommés `tps_…` |
-| 17:36 | Power Apps > Solutions | Création de la solution **Gestion des temps** (nom `GestionDesTemps`, version 1.0.0.0), définie comme solution préférée | OK : tous les nouveaux composants y seront ajoutés |
+| 17:27 | Centre d'admin Power Platform | Tentative de création d'un environnement « Développeur » | Impossible : type désactivé par l'école. Types proposés : Production, Version d'évaluation, Bac à sable |
+| 17:28 | Centre d'admin Power Platform | Création de l'environnement **Gestion des temps - Dev** : type Version d'évaluation, région Europe, Dataverse activé, français, devise TND, groupe de sécurité « Aucun » | Création lancée. L'essai dure 30 jours (prolongeable une fois) : exporter régulièrement la solution sur GitHub |
+| 17:29 | Centre d'admin Power Platform | Vérification de l'environnement | Créé, Dataverse : Oui, région Europe |
+| 17:29 | Power Apps | Passage à l'environnement **Gestion des temps - Dev** | OK |
+| 17:30 | Power Apps > Solutions | Création de l'éditeur **Amine Boulila** (nom `AmineBoulila`, préfixe `tps`, préfixe de choix 93287) | OK : les objets seront nommés `tps_…` |
+| 17:30 | Power Apps > Solutions | Création de la solution **Gestion des temps** (nom `GestionDesTemps`, version 1.0.0.0), définie comme solution préférée | OK : tous les nouveaux composants y seront ajoutés |
