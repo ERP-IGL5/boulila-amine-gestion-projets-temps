@@ -26,3 +26,18 @@ Toutes les tables : type **Standard**, propriété **Utilisateur ou équipe**.
 | Actif | `tps_actif` | Oui/non (défaut : Oui) |
 
 Les colonnes Devise ajoutent automatiquement `transactioncurrencyid`, `exchangerate` et les colonnes `*_base`.
+
+## Projet — `tps_projet`
+
+| Colonne | Nom logique | Type |
+|---|---|---|
+| Nom du projet (principale) | `tps_name` | Texte (850), obligatoire |
+| Numéro | `tps_numero` | Numérotation automatique `PRJ-{SEQNUM:4}` (PRJ-0001) |
+| Client | `tps_client` | Recherche → Client, obligatoire |
+| Chef de projet | `tps_chefdeprojet` | Recherche → Ressource |
+| Date de début | `tps_datededebut` | Date uniquement |
+| Date de fin prévue | `tps_datedefinprevue` | Date uniquement |
+| Budget en heures | `tps_budgetenheures` | Décimal |
+| Statut du projet | `tps_statutduprojet` | Choix local : En cours (932870000, défaut), Suspendu (932870001), Clôturé (932870002) |
+
+Le cumul des heures consommées et le pourcentage du budget sont ajoutés à l'étape « Logique métier » (Issue #6).
