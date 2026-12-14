@@ -5,7 +5,7 @@
       <LocalizedName description="Gestion des temps" languagecode="1036" />
     </LocalizedNames>
     <Descriptions />
-    <Version>1.0.0.1</Version>
+    <Version>1.0.0.2</Version>
     <Managed>0</Managed>
     <Publisher>
       <UniqueName>AmineBoulila</UniqueName>
@@ -85,6 +85,9 @@
       <RootComponent type="1" schemaName="tps_ressource" behavior="0" />
       <RootComponent type="1" schemaName="tps_saisietemps" behavior="0" />
       <RootComponent type="1" schemaName="tps_tache" behavior="0" />
+      <RootComponent type="29" id="{44060fa8-f8f7-f111-a2d0-0022488766d9}" behavior="0" />
+      <RootComponent type="29" id="{b8b429b0-f8f7-f111-a2d0-0022488766d9}" behavior="0" />
+      <RootComponent type="29" id="{bb219822-f8f7-f111-a2d0-0022488766d9}" behavior="0" />
     </RootComponents>
     <MissingDependencies>
       <MissingDependency>

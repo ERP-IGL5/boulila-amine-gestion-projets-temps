@@ -39,8 +39,10 @@ Les colonnes Devise ajoutent automatiquement `transactioncurrencyid`, `exchanger
 | Date de fin prévue | `tps_datedefinprevue` | Date uniquement |
 | Budget en heures | `tps_budgetenheures` | Décimal |
 | Statut du projet | `tps_statutduprojet` | Choix local : En cours (932870000, défaut), Suspendu (932870001), Clôturé (932870002) |
+| Heures consommées | `tps_heuresconsommees` | Décimal, **cumul** : somme de `tps_heures` des saisies au statut Approuvé ou Facturé |
+| Pourcentage budget | `tps_pourcentagebudget` | Décimal, **calculé** : `tps_heuresconsommees / tps_budgetenheures * 100` si le budget est > 0 |
 
-Le cumul des heures consommées et le pourcentage du budget sont ajoutés à l'étape « Logique métier » (Issue #6).
+Ces deux colonnes ont été ajoutées à l'Issue #6. Leur détail est dans `logique-metier.md`.
 
 ## Tâche — `tps_tache`
 
@@ -62,7 +64,7 @@ Nom pluriel : « Saisies de temps ».
 | Projet | `tps_projet` | Recherche → Projet, obligatoire |
 | Tâche | `tps_tache` | Recherche → Tâche (`tps_tache`), obligatoire |
 | Date | `tps_date` | Date uniquement, obligatoire |
-| Heures | `tps_heures` | Décimal, obligatoire |
+| Heures | `tps_heures` | Décimal (2 décimales), obligatoire, minimum 0,25, maximum 12 |
 | Description | `tps_description` | Texte (100) |
 | Facturable | `tps_facturable` | Oui/non (défaut : Oui) |
 | Statut | `tps_statut` | Choix local, voir ci-dessous |
