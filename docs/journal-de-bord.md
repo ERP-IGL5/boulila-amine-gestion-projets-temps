@@ -22,3 +22,5 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | 17:30 | Power Apps > Solutions | Création de la solution **Gestion des temps** (nom `GestionDesTemps`, version 1.0.0.0), définie comme solution préférée | OK : tous les nouveaux composants y seront ajoutés |
 | 17:33 | GitHub | Issue #4 passée en « En cours » | |
 | 17:35 | Mermaid | Diagramme de cas d'utilisation, BPMN du circuit de validation, processus planifiés, cycle de vie, modèle de données (`docs/diagrammes/`) | Prêt pour la création des tables |
+| 17:37 | GitHub | Branche `dataverse/tables`, Issue #5 passée en « En cours » | |
+| 17:44 | Power Apps (make.powerapps.com) | Tables **Client** (email, téléphone, adresse) et **Ressource** (utilisateur, email, fonction, taux facturé, coût horaire, actif) créées dans la solution | Schéma noté dans `dataverse/configuration/schema-tables.md` |
