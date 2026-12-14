@@ -11,13 +11,13 @@ Aujourd'hui, les heures sont suivies dans des fichiers Excel : les oublis de sai
 
 ## 2. Objectifs
 
-- Centraliser la saisie des heures dans l'ERP (Dynamics NAV).
+- Centraliser la saisie des heures dans une base métier centralisée (Microsoft Dataverse, à la place de Dynamics NAV).
 - Permettre la saisie depuis un mobile ou une tablette (Power Apps).
 - Mettre en place un circuit de validation traçable par le chef de projet.
 - Imputer automatiquement les heures approuvées aux projets.
 - Facturer uniquement les heures approuvées et facturables.
 - Relancer automatiquement les employés et alerter en cas de dépassement de budget (Power Automate).
-- Suivre la rentabilité par projet (report NAV, tableau de bord Power BI).
+- Suivre la rentabilité par projet (rapport Rentabilité projet, tableau de bord Power BI).
 
 ## 3. Acteurs
 
@@ -39,7 +39,7 @@ Aujourd'hui, les heures sont suivies dans des fichiers Excel : les oublis de sai
 | BF05 | Soumettre une ou plusieurs saisies pour validation | Employé |
 | BF06 | Consulter les saisies à valider de ses projets | Chef de projet |
 | BF07 | Approuver ou rejeter une saisie, avec un commentaire obligatoire en cas de rejet | Chef de projet |
-| BF08 | Imputer les heures approuvées au projet (journal projet validé) | Système NAV |
+| BF08 | Imputer les heures approuvées au projet (cumul des heures consommées) | Système |
 | BF09 | Être notifié du résultat de la validation | Employé |
 | BF10 | Générer la facture client à partir des heures approuvées et facturables | Comptable |
 | BF11 | Consulter l'avancement d'un projet (heures consommées / budget) | Chef de projet, Comptable |
@@ -56,7 +56,7 @@ Aujourd'hui, les heures sont suivies dans des fichiers Excel : les oublis de sai
 | RG03 | Une saisie n'est modifiable ou supprimable qu'au statut Brouillon ou Rejeté. |
 | RG04 | Seul le chef de projet du projet concerné peut approuver ou rejeter. |
 | RG05 | Un rejet exige un commentaire. |
-| RG06 | Une saisie approuvée crée et valide une ligne dans le journal projet. |
+| RG06 | Une saisie approuvée est comptée dans les heures consommées du projet et n'est plus modifiable. |
 | RG07 | Seules les saisies Approuvées et facturables peuvent être facturées ; elles passent alors au statut Facturé. |
 | RG08 | On ne peut pas saisir d'heures sur un projet clôturé ou bloqué. |
 | RG09 | Un employé ne voit que ses saisies ; un chef de projet ne voit que celles de ses projets. |
@@ -73,28 +73,28 @@ Aujourd'hui, les heures sont suivies dans des fichiers Excel : les oublis de sai
 
 ## 7. Modèle de données (table personnalisée)
 
-**Table 50100 « Saisie de temps »**
+**Table `tps_saisietemps` « Saisie de temps »**
 
 | Champ | Type | Remarque |
 |---|---|---|
-| N° | Code[20] | Série `TPS-` |
-| N° ressource | Code[20] | Lien Resource |
-| N° projet | Code[20] | Lien Job |
-| N° tâche projet | Code[20] | Lien Job Task |
-| Date | Date | |
-| Heures | Decimal | RG01, RG02 |
-| Description | Text[100] | |
-| Facturable | Boolean | |
-| Statut | Option | Brouillon, Soumis, Approuvé, Rejeté, Facturé |
-| Approbateur | Code[50] | Utilisateur du chef de projet |
-| Date de décision | DateTime | |
-| Commentaire | Text[250] | Obligatoire si rejet |
-| ID utilisateur | Code[50] | Créateur de la saisie |
+| N° | Numérotation automatique | `TPS-0001` |
+| Ressource | Recherche | Lien vers Ressource |
+| Projet | Recherche | Lien vers Projet |
+| Tâche | Recherche | Lien vers Tâche |
+| Date | Date uniquement | |
+| Heures | Décimal | RG01, RG02 |
+| Description | Texte (100) | |
+| Facturable | Oui / Non | |
+| Statut | Choix | Brouillon, Soumis, Approuvé, Rejeté, Facturé |
+| Approbateur | Recherche (Utilisateur) | Chef de projet qui a décidé |
+| Date de décision | Date et heure | |
+| Commentaire | Texte (250) | Obligatoire si rejet |
+| Propriétaire | Utilisateur (standard) | Créateur de la saisie, sert au filtrage par utilisateur |
 
 ## 8. Besoins non fonctionnels
 
 - Application utilisable sur mobile et tablette.
-- Accès selon le rôle (permissions NAV et affichage conditionnel dans Power Apps).
+- Accès selon le rôle (rôles de sécurité Dataverse et affichage conditionnel dans Power Apps).
 - Flux robustes : gestion des erreurs avec « run after » et notification de l'administrateur.
 - Données exclusivement fictives.
 - Documentation et versionnement sur GitHub.
