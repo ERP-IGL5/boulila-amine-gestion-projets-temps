@@ -22,3 +22,11 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | 17:30 | Power Apps > Solutions | Création de la solution **Gestion des temps** (nom `GestionDesTemps`, version 1.0.0.0), définie comme solution préférée | OK : tous les nouveaux composants y seront ajoutés |
 | 17:33 | GitHub | Issue #4 passée en « En cours » | |
 | 17:35 | Mermaid | Diagramme de cas d'utilisation, BPMN du circuit de validation, processus planifiés, cycle de vie, modèle de données (`docs/diagrammes/`) | Prêt pour la création des tables |
+| 17:37 | GitHub | Branche `dataverse/tables`, Issue #5 passée en « En cours » | |
+| 17:44 | Power Apps (make.powerapps.com) | Tables **Client** (email, téléphone, adresse) et **Ressource** (utilisateur, email, fonction, taux facturé, coût horaire, actif) créées dans la solution | Schéma noté dans `dataverse/configuration/schema-tables.md` |
+| 17:50 | Power Apps | Table **Projet** : numéro auto PRJ-0001, recherches Client et Chef de projet (Ressource), dates, budget en heures, choix Statut du projet (En cours / Suspendu / Clôturé) | |
+| 17:53 | Power Apps | Table **Tâche** : recherche Projet (obligatoire), heures prévues, facturable. Un clic décalé a ouvert la colonne système « Division propriétaire » : panneau fermé sans enregistrer | Aucune modification système |
+| 18:03 | Power Apps | Table **Saisie de temps** : numéro auto TPS-0001, recherches Ressource, Projet, Tâche (table `tps_tache`, pas la table système `task`), date, heures, description, facturable, choix Statut (Brouillon / Soumis / Approuvé / Rejeté / Facturé), approbateur, date de décision, commentaire | Les 5 tables du modèle sont créées |
+| 18:10 | Power Apps (éditeur de grille) | Données de test : 3 clients, 6 ressources, 4 projets, 8 tâches | Vérifiées à l'écran. Une date mal lue (format MM/JJ de la grille) corrigée avec le calendrier |
+| 18:30 | Power Apps (éditeur de grille) | 8 saisies de temps couvrant tous les statuts (Brouillon, Soumis, Approuvé, Rejeté, Facturé) | Détail dans `dataverse/configuration/donnees-test.md` |
+| 18:37 | Power Apps > Solutions | Publication des personnalisations puis export **non géré** de la solution (version 1.0.0.1) | `GestionDesTemps_1_0_0_1.zip` (32 Ko) ajouté dans `dataverse/solution/`, avec sa version décompressée |
