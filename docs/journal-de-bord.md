@@ -45,6 +45,7 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | ~22:33 | Power Apps > Solutions | Rôle **TPS Chef de projet** (copie d'Employé) : lecture et écriture de toutes les saisies, écriture de ses projets, gestion des tâches | Enregistré |
 | ~22:35 | Power Apps > Solutions | Rôle **TPS Comptable** (copie de Chef de projet) : accès complet sur Client, Projet, Ressource, Tâche | Enregistré |
 | ~22:37 | API Web Dataverse | Requêtes OData : projets, saisies approuvées avec `$expand`, agrégation FetchXML, liste des rôles | 19 h sur Refonte du site web, comme le cumul. Les essais `$apply` sur une recherche échouent (documenté). La date stockée en UTC explique le décalage d'un jour |
-| 22:45 | Documentation | `dataverse/configuration/securite-odata.md`, section OData du README Dataverse | |
+| ~22:40 | Documentation | `dataverse/configuration/securite-odata.md`, section OData du README Dataverse | |
+| 22:43 | Power Apps > Solutions | Publication puis export **non géré** de la solution (version 1.0.0.3) | `GestionDesTemps_1_0_0_3.zip` (46 Ko) ajouté. Les 3 rôles TPS sont dans l'export |
 
 > Les heures précédées de « ~ » sont approximatives, notées après coup.
