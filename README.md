@@ -63,6 +63,17 @@ Justification :
 
 Le schéma définitif sera placé dans `docs/diagrammes/`.
 
+### Environnement Power Platform
+
+| Élément | Valeur |
+|---|---|
+| Environnement | `Gestion des temps - Dev` (type Version d'évaluation, région Europe, Dataverse activé) |
+| Langue / devise | Français / TND |
+| Solution | `Gestion des temps` (nom `GestionDesTemps`) |
+| Éditeur | `Amine Boulila` — préfixe `tps` |
+
+Les environnements « Développeur » ne peuvent pas être créés dans le compte de l'école : un environnement d'évaluation (30 jours, prolongeable) est utilisé. La solution est exportée régulièrement dans `dataverse/solution/` pour ne rien perdre à son expiration.
+
 ## 4. Contenu technique
 
 ### Dataverse
