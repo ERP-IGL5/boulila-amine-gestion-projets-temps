@@ -124,5 +124,5 @@ Après le test 5, le statut a été remis à Brouillon. La saisie TPS-0007 n'a p
 ## Point relevé pendant les tests
 
 Le formulaire Dataverse affiche les dates des saisies **un jour plus tôt** que la grille de Power Apps. Par exemple, TPS-0001 affiche 30/11/2026 au lieu de 01/12/2026.
-Cause probable, à confirmer : les colonnes Date sont au format « Date uniquement » avec le comportement « Local de l'utilisateur ». L'affichage dépendrait alors du fuseau horaire choisi dans les options personnelles, qui peut différer de celui du navigateur.
+Cause confirmée par l'API Web (#7, voir `securite-odata.md`) : les colonnes Date sont au format « Date uniquement » avec le comportement « Local de l'utilisateur ». L'affichage dépendrait alors du fuseau horaire choisi dans les options personnelles, qui peut différer de celui du navigateur.
 Point à traiter avec l'application (#8) : vérifier le comportement des colonnes Date et le fuseau horaire des utilisateurs (GMT+1, Tunis).

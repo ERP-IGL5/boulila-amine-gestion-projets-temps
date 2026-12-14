@@ -40,5 +40,12 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | ~21:08 | Dataverse (formulaire Saisie) | Tests RG03 (TPS-0001 Approuvé : champs verrouillés) et RG05 (TPS-0007 : Rejeté sans commentaire refusé) | Conformes. TPS-0007 remise en Brouillon, sans modification |
 | ~21:10 | Power Apps (vues) | Vue publique **Rentabilité projet** sur Projet | Publiée. Détail et calcul de la marge dans `dataverse/configuration/logique-metier.md` |
 | 22:26 | Power Apps > Solutions | Publication des personnalisations puis export **non géré** de la solution (version 1.0.0.2) | `GestionDesTemps_1_0_0_2.zip` (45 Ko) ajouté dans `dataverse/solution/`. Le dossier décompressé passe à la 1.0.0.2 |
+| 22:28 | GitHub | PR #19 fusionnée, Issue #6 terminée. Branche `dataverse/securite`, Issue #7 lancée | |
+| ~22:30 | Power Apps > Solutions | Rôle **TPS Employé** créé dans la solution : Saisie de temps en « Privé » (niveau Utilisateur), lecture et « Ajouter à » sur Projet, Tâche, Ressource, lecture sur Client | Enregistré |
+| ~22:33 | Power Apps > Solutions | Rôle **TPS Chef de projet** (copie d'Employé) : lecture et écriture de toutes les saisies, écriture de ses projets, gestion des tâches | Enregistré |
+| ~22:35 | Power Apps > Solutions | Rôle **TPS Comptable** (copie de Chef de projet) : accès complet sur Client, Projet, Ressource, Tâche | Enregistré |
+| ~22:37 | API Web Dataverse | Requêtes OData : projets, saisies approuvées avec `$expand`, agrégation FetchXML, liste des rôles | 19 h sur Refonte du site web, comme le cumul. Les essais `$apply` sur une recherche échouent (documenté). La date stockée en UTC explique le décalage d'un jour |
+| ~22:40 | Documentation | `dataverse/configuration/securite-odata.md`, section OData du README Dataverse | |
+| 22:43 | Power Apps > Solutions | Publication puis export **non géré** de la solution (version 1.0.0.3) | `GestionDesTemps_1_0_0_3.zip` (46 Ko) ajouté. Les 3 rôles TPS sont dans l'export |
 
 > Les heures précédées de « ~ » sont approximatives, notées après coup.
