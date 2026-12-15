@@ -1,5 +1,7 @@
 # Modèle de données (Dataverse)
 
+![Modèle de données](images/modele-donnees.png)
+
 Préfixe de l'éditeur : `tps`. Toutes les tables sont de type **Standard**, propriété **Utilisateur ou équipe** (indispensable pour filtrer les données par utilisateur avec les rôles de sécurité).
 
 ```mermaid

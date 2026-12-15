@@ -122,7 +122,7 @@ Aucun compte utilisateur supplémentaire n'a été créé (pas de mot de passe d
 
 ## 8. Captures d'écran
 
-Le dossier `powerapps/captures/` est prévu pour les captures de l'application ; elles n'ont pas pu être ajoutées dans ce dépôt. Les écrans sont décrits dans [`powerapps/README.md`](powerapps/README.md).
+Les captures (solution Dataverse, écrans de l'application, flux, approbations, Power BI) sont dans [`rapport/captures/`](rapport/captures/) et reprises dans le [rapport PDF](rapport/rapport-gestion-des-temps.pdf) (avec les [diagrammes de conception](docs/diagrammes/)). La [vidéo de démonstration](presentation/demo-gestion-des-temps.mp4) (environ 5 min 30) montre le circuit complet.
 
 ## Documentation
 

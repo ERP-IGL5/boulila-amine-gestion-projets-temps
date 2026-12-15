@@ -74,5 +74,10 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | 12:00 | Documentation | Guide utilisateur, documentation technique, README (installation, comptes de démonstration, sources) | Sections « À compléter » du README remplies ; captures non ajoutées |
 | 12:05 | Power BI Desktop | Connexion Dataverse (authentification par l'étudiant), chargement des 5 tables, mesures DAX (heures validées, revenu, coût, marge) et 4 visuels | `powerbi/tableau-de-bord.pbix` ; première formule fausse (colonne `Statut` au lieu de `tps_statut`), corrigée |
 | 16:10 | Power BI Desktop | Refonte de la page : renommée, mise en page 1280×720, segments projet/employé et bouton d'effacement à gauche, 5 cartes, rôle de sécurité « Employé » | `powerbi/tableau-de-bord.pbix` ; rôle non testé (nécessite la publication) |
+| ~16:30 | Navigateur (Playwright) | Enregistrement des séquences de démonstration avec curseur visible : saisie TPS-0010 (Karim), approbation, rejet de TPS-0009 avec commentaire, facturation, flux et approbations | Clips vidéo ; TPS-0010 Facturé, TPS-0009 Rejeté |
+| 17:00 | Power BI Desktop | Relation active saisie → ressource activée, relation projet → chef de projet désactivée (le coût utilisait le taux du chef de projet) ; enregistrement des filtres | Coût 1 050 € au lieu de 1 530 €, marge 53 % |
+| ~17:05 | Captures | Écrans de l'application, flux, Power BI. Pendant ce passage, le script a soumis TPS-0007 (Ines) pour remplir l'écran « À valider » | TPS-0007 au statut Soumis |
+| 17:10 | Rapport, présentation, vidéo | Rapport refait avec captures (12 pages), présentation de 12 diapositives, montage de la vidéo (5 min 30) | `rapport/`, `presentation/` |
+| 17:30 | Conception | Diagrammes dessinés en SVG (cas d'utilisation, BPMN, cycle de vie, modèle de données, architecture, séquence) ; sources Mermaid ajoutées pour l'architecture et la séquence | `docs/diagrammes/images/`, partie « Conception » du rapport (16 pages) et 6 diapositives |
 
 > Les heures précédées de « ~ » sont approximatives, notées après coup.

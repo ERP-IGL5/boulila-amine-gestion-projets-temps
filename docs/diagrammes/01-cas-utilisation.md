@@ -1,5 +1,7 @@
 # Diagramme de cas d'utilisation
 
+![Cas d'utilisation](images/uml-cas-utilisation.png)
+
 Système : **Gestion de projets et des temps passés** (Power Apps, Power Automate, Dataverse).
 
 Mermaid n'a pas de diagramme UML de cas d'utilisation natif : les acteurs sont représentés par des rectangles, les cas d'utilisation par des ovales (stades), et les relations `<<include>>` / `<<extend>>` par des flèches pointillées.
