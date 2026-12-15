@@ -73,5 +73,6 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | 11:40 | Présentation | Création de 10 diapositives (python-pptx) | `presentation-gestion-des-temps.pptx`. Vidéo non réalisée |
 | 12:00 | Documentation | Guide utilisateur, documentation technique, README (installation, comptes de démonstration, sources) | Sections « À compléter » du README remplies ; captures non ajoutées |
 | 12:05 | Power BI Desktop | Connexion Dataverse (authentification par l'étudiant), chargement des 5 tables, mesures DAX (heures validées, revenu, coût, marge) et 4 visuels | `powerbi/tableau-de-bord.pbix` ; première formule fausse (colonne `Statut` au lieu de `tps_statut`), corrigée |
+| 16:10 | Power BI Desktop | Refonte de la page : renommée, mise en page 1280×720, segments projet/employé et bouton d'effacement à gauche, 5 cartes, rôle de sécurité « Employé » | `powerbi/tableau-de-bord.pbix` ; rôle non testé (nécessite la publication) |
 
 > Les heures précédées de « ~ » sont approximatives, notées après coup.
