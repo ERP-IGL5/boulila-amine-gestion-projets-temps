@@ -5,7 +5,7 @@
       <LocalizedName description="Gestion des temps" languagecode="1036" />
     </LocalizedNames>
     <Descriptions />
-    <Version>1.0.0.4</Version>
+    <Version>1.0.0.5</Version>
     <Managed>0</Managed>
     <Publisher>
       <UniqueName>AmineBoulila</UniqueName>
@@ -91,6 +91,7 @@
       <RootComponent type="29" id="{44060fa8-f8f7-f111-a2d0-0022488766d9}" behavior="0" />
       <RootComponent type="29" id="{b8b429b0-f8f7-f111-a2d0-0022488766d9}" behavior="0" />
       <RootComponent type="29" id="{bb219822-f8f7-f111-a2d0-0022488766d9}" behavior="0" />
+      <RootComponent type="29" id="{fb5e6acc-67f8-f111-a2d0-0022488766d9}" behavior="0" />
       <RootComponent type="300" schemaName="tps_gestiondestemps_62f64" behavior="0" />
     </RootComponents>
     <MissingDependencies>

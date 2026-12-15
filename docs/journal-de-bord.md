@@ -62,5 +62,9 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | ~09:33 | Power Apps Studio (aperçu) | Tests : profils Employé et Comptable, navigation Projets et À facturer | Conformes (détail dans `powerapps/README.md`) |
 | 09:36 | Power Apps Studio | Enregistrement puis publication de l'application | Publiée |
 | 09:42 | Power Apps > Solutions | Publication puis export **non géré** de la solution (version 1.0.0.4) | `GestionDesTemps_1_0_0_4.zip` (219 Ko) ajouté. L'application se trouve dans `CanvasApps/` (fichier `.msapp`) |
+| ~10:00 | Power Automate | Flux **Approbation des heures** : déclencheur Power Apps (`SaisieId`), lecture Dataverse, approbation « Premier à répondre », condition sur le résultat | Création hors solution, ajouté ensuite à la solution automatiquement |
+| ~10:15 | Power Automate | Branches Approuvé (statut + date) et Rejeté (statut + date + commentaire, RG05) | Copier-coller bloqué par le navigateur : action recréée à la main |
+| ~10:25 | Power Automate | Notification e-mail du résultat (connecteur Courrier, conditions SendGrid acceptées par l'étudiant) | Flux enregistré sans erreur |
+| 10:33 | Power Apps > Solutions | Publication puis export **non géré** (version 1.0.0.5) | `GestionDesTemps_1_0_0_5.zip` ajouté ; flux dans `Workflows/` |
 
 > Les heures précédées de « ~ » sont approximatives, notées après coup.
