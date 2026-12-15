@@ -10,6 +10,10 @@ Flux Power Automate de la solution **Gestion des temps** (export dans `dataverse
 
 ## Approbation des heures
 
+![Séquence d'approbation](../docs/diagrammes/images/sequence-approbation.png)
+
+Les étapes 4 à 10 du diagramme correspondent au flux ci-dessous. L'appel depuis l'application (étape 3) est prévu : pour l'instant, les boutons de l'application modifient directement le statut.
+
 1. **Déclencheur** : « Quand Power Apps appelle un flux (V2) », entrée texte `SaisieId`.
 2. **Obtenir une ligne par ID** (Dataverse, table Saisies de temps) avec `SaisieId`.
 3. **Démarrer et attendre une approbation** : type « Approuver/Rejeter – Premier à répondre », titre « Validation d'une saisie de temps », affectée au compte de l'approbateur.

@@ -1,6 +1,6 @@
 # Gestion de projets et des temps passés
 
-> Projet individuel du module ERP (IGL5) : Dataverse, Power Apps et Power Automate (Dataverse remplace Dynamics NAV, voir § 3).
+> Projet individuel du module ERP (IGL5) : Dataverse, Power Apps, Power Automate et Power BI (Dataverse remplace Dynamics NAV, voir § 3).
 > Auteur : Amine Boulila
 > Données utilisées : **exclusivement fictives**.
 
@@ -18,11 +18,7 @@ La solution couvre le cycle complet :
 
 Cycle de vie d'une saisie de temps :
 
-```
-Brouillon ──soumettre──► Soumis ──approuver──► Approuvé ──facturer──► Facturé
-    ▲                       │
-    └──── corriger ◄── Rejeté ◄──rejeter──┘
-```
+![Cycle de vie d'une saisie](docs/diagrammes/images/etats-cycle-de-vie.png)
 
 ## 2. Rôles
 
@@ -44,24 +40,37 @@ Justification :
 - **sécurité par rôles** intégrée (rôles de sécurité, filtrage par propriétaire) ;
 - pas d'installation locale, ce qui rend la solution reproductible par simple import de solution.
 
-```
-┌──────────────────┐   connecteur Dataverse   ┌──────────────────────────────┐
-│ Power Apps       │◄────────────────────────►│ Dataverse                    │
-│ (Canvas, 5 écr.) │                          │ Tables : Saisie de temps,    │
-└────────┬─────────┘                          │ Projet, Tâche, Ressource,    │
-         │ déclenche (Soumettre)              │ Client                       │
-         ▼                                    │ Règles métier, rôles de      │
-┌──────────────────┐   connecteur Dataverse   │ sécurité, API Web OData      │
-│ Power Automate   │◄────────────────────────►│                              │
-│ (approbation,    │                          └──────────────┬───────────────┘
-│ notifications,   │── Outlook / Teams                       │
-│ relances)        │                                         ▼
-└──────────────────┘                          ┌──────────────────────────────┐
-                                              │ Power BI : Rentabilité projet│
-                                              └──────────────────────────────┘
-```
+![Architecture de la solution](docs/diagrammes/images/architecture.png)
 
-Les diagrammes détaillés sont dans `docs/diagrammes/`.
+Trait plein : réalisé et testé. Pointillé : prévu (les boutons de l'application changent directement le statut ; le flux est déclenché séparément).
+
+### Conception
+
+Les six diagrammes de conception sont dans [`docs/diagrammes/`](docs/diagrammes/) (sources Mermaid, images PNG et SVG).
+
+| Diagramme | Fichier |
+|---|---|
+| Cas d'utilisation (UML) | [01-cas-utilisation.md](docs/diagrammes/01-cas-utilisation.md) |
+| Processus métier (BPMN) et cycle de vie | [02-processus-bpmn.md](docs/diagrammes/02-processus-bpmn.md) |
+| Modèle de données | [03-modele-donnees.md](docs/diagrammes/03-modele-donnees.md) |
+| Architecture | [04-architecture.md](docs/diagrammes/04-architecture.md) |
+| Séquence d'approbation | [05-sequence.md](docs/diagrammes/05-sequence.md) |
+
+**Cas d'utilisation**
+
+![Cas d'utilisation](docs/diagrammes/images/uml-cas-utilisation.png)
+
+**Processus métier (BPMN)**
+
+![Processus métier](docs/diagrammes/images/bpmn-processus.png)
+
+**Modèle de données**
+
+![Modèle de données](docs/diagrammes/images/modele-donnees.png)
+
+**Séquence d'approbation d'une saisie**
+
+![Séquence d'approbation](docs/diagrammes/images/sequence-approbation.png)
 
 ### Environnement Power Platform
 
@@ -87,6 +96,9 @@ Application Canvas de 5 écrans : Accueil (selon le profil), Mes saisies, Saisie
 
 ### Power Automate
 Flux « Approbation des heures » avec notification du résultat par e-mail. La relance hebdomadaire et l'alerte budget ne sont pas réalisées (voir [`powerautomate/README.md`](powerautomate/README.md)).
+
+### Power BI
+Tableau de bord « Suivi des temps et rentabilité » connecté à Dataverse : heures validées, revenu, coût, marge, filtres par projet et par employé, rôle de sécurité « Employé ». Détail dans [`powerbi/README.md`](powerbi/README.md).
 
 ## 5. Structure du dépôt
 

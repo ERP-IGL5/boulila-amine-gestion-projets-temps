@@ -6,6 +6,10 @@ L'application lit et écrit dans Dataverse avec le connecteur natif. Il n'y a pa
 
 ## Écrans
 
+Le parcours couvert par l'application suit le processus métier ci-dessous (couloirs Employé, Chef de projet et Comptable).
+
+![Processus métier](../docs/diagrammes/images/bpmn-processus.png)
+
 | Écran | Rôle | Contrôles principaux |
 |---|---|---|
 | `scrAccueil` | Choix de la ressource et du profil (mode démo), menu | `cmbRessource`, `cmbProfil`, 4 boutons de navigation |

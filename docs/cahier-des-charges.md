@@ -21,6 +21,8 @@ Aujourd'hui, les heures sont suivies dans des fichiers Excel : les oublis de sai
 
 ## 3. Acteurs
 
+![Cas d'utilisation](diagrammes/images/uml-cas-utilisation.png)
+
 | Acteur | Description |
 |---|---|
 | Employé | Ressource qui travaille sur un ou plusieurs projets |
@@ -63,6 +65,8 @@ Aujourd'hui, les heures sont suivies dans des fichiers Excel : les oublis de sai
 
 ## 6. Statuts d'une saisie
 
+![Cycle de vie](diagrammes/images/etats-cycle-de-vie.png)
+
 | Statut | Signification | Transitions possibles |
 |---|---|---|
 | Brouillon | En cours de saisie | → Soumis |
@@ -72,6 +76,10 @@ Aujourd'hui, les heures sont suivies dans des fichiers Excel : les oublis de sai
 | Facturé | Inclus dans une facture | (final) |
 
 ## 7. Modèle de données (table personnalisée)
+
+Modèle complet (5 tables) : [`diagrammes/03-modele-donnees.md`](diagrammes/03-modele-donnees.md).
+
+![Modèle de données](diagrammes/images/modele-donnees.png)
 
 **Table `tps_saisietemps` « Saisie de temps »**
 

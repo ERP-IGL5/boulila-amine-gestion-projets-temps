@@ -19,6 +19,8 @@ L'export est **non géré** : la solution reste modifiable après import. La sol
 
 ## Objets personnalisés
 
+![Modèle de données](../docs/diagrammes/images/modele-donnees.png)
+
 | Objet | Type | Rôle |
 |---|---|---|
 | `tps_saisietemps` | Table | Saisie de temps (statut Brouillon → Soumis → Approuvé / Rejeté → Facturé) |
