@@ -81,6 +81,7 @@ Chaque flux a une branche « run after : has failed » qui prévient l'administr
 
 ### 9. Tests de bout en bout
 **À faire :** un scénario par rôle (saisie, soumission, approbation, rejet puis correction, facturation, report) ; résultats notés dans `docs/tests.md`.
+**Résultat (15/12/2026) :** 7 scénarios dont 6 conformes ; RG03 n'est pas appliquée côté API (limite documentée dans `docs/tests.md`).
 
 ### 10. Documentation
 **À faire :** compléter le README (installation, comptes, captures, sources), guide utilisateur, documentation technique.
