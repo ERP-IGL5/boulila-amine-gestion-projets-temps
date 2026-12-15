@@ -83,7 +83,7 @@ Les environnements « Développeur » ne peuvent pas être créés dans le compt
 - Rapport métier « Rentabilité projet ».
 
 ### Power Apps
-Accueil (selon le rôle), Mes saisies, Saisie / modification, À valider, Projets.
+Application Canvas de 5 écrans : Accueil (selon le profil), Mes saisies, Saisie / modification, À valider (ou À facturer), Projets. Détail des écrans, des formules et du mode démo dans [`powerapps/README.md`](powerapps/README.md).
 
 ### Power Automate
 Approbation des heures, notification du résultat, relance hebdomadaire, alerte budget (voir [`powerautomate/README.md`](powerautomate/README.md)).

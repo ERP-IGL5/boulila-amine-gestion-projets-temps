@@ -14,6 +14,7 @@ L'export est **non géré** : la solution reste modifiable après import. La sol
 | 1.0.0.1 | 14/12/2026 | 5 tables (Client, Ressource, Projet, Tâche, Saisie de temps) |
 | 1.0.0.2 | 14/12/2026 | Logique métier : bornes des heures, règles RG03 et RG05, cumul et pourcentage du budget, formulaires, vue Rentabilité projet |
 | 1.0.0.3 | 14/12/2026 | Rôles de sécurité TPS Employé, TPS Chef de projet, TPS Comptable |
+| 1.0.0.4 | 15/12/2026 | Application Canvas « Gestion des temps » (5 écrans) |
 
 ## Objets personnalisés
 
