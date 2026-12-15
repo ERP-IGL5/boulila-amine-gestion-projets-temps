@@ -1,0 +1,188 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_4d1b2"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedapprovals_aaa32"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      },
+      "shared_sendmail": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedsendmail_a41a9"
+        },
+        "api": {
+          "name": "shared_sendmail"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "undefined",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "Entrez votre entrée",
+                  "title": "SaisieId",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Obtenir_une_ligne_par_ID": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "tps_saisietempses",
+              "recordId": "@triggerBody()?['text']"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          }
+        },
+        "Démarrer_et_attendre_une_approbation": {
+          "runAfter": {
+            "Obtenir_une_ligne_par_ID": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "parameters": {
+              "approvalType": "Basic",
+              "WebhookApprovalCreationInput/title": "Validation d'une saisie de temps",
+              "WebhookApprovalCreationInput/assignedTo": "amin.boulila@etudiant-fst.utm.tn",
+              "WebhookApprovalCreationInput/enableNotifications": true,
+              "WebhookApprovalCreationInput/enableReassignment": true
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+              "operationId": "StartAndWaitForAnApproval",
+              "connectionName": "shared_approvals"
+            }
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Mettre_à_jour_une_ligne": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "tps_saisietempses",
+                  "recordId": "@triggerBody()?['text']",
+                  "item/tps_datededecision": "@utcNow()",
+                  "item/tps_statut": 932870002
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Démarrer_et_attendre_une_approbation": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Mettre_à_jour_une_ligne_1": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "entityName": "tps_saisietempses",
+                    "recordId": "@triggerBody()?['text']",
+                    "item/tps_commentaire": "@outputs('Démarrer_et_attendre_une_approbation')?['body/responseSummary']",
+                    "item/tps_datededecision": "@utcNow()",
+                    "item/tps_statut": 932870003
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord",
+                    "connectionName": "shared_commondataserviceforapps"
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Démarrer_et_attendre_une_approbation')?['body/outcome']",
+                  "Approve"
+                ]
+              }
+            ]
+          },
+          "type": "If"
+        },
+        "Envoyer_une_notification_par_e-mail_(V3)": {
+          "runAfter": {
+            "Condition": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "request/to": "amin.boulila@etudiant-fst.utm.tn",
+              "request/subject": "Gestion des temps : décision sur votre saisie",
+              "request/text": "<p class=\"editor-paragraph\">Résultat de l'approbation : @{outputs('Démarrer_et_attendre_une_approbation')?['body/outcome']}</p>"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+              "operationId": "SendEmailV3",
+              "connectionName": "shared_sendmail"
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -77,7 +77,7 @@ Chaque étape correspond à une Issue du Kanban **Suivi du projet - Gestion de p
 4. Alerte budget (planifié, variable de seuil), si le temps le permet.
 
 Chaque flux a une branche « run after : has failed » qui prévient l'administrateur.
-**Résultat :** flux exportés et captures dans `powerautomate/`.
+**Résultat (15/12/2026) :** flux « Approbation des heures » (avec notification du résultat par e-mail) créé, enregistré et exporté dans la solution 1.0.0.5. Relance hebdomadaire et alerte budget décrites comme évolutions. Détail dans `powerautomate/README.md`.
 
 ### 9. Tests de bout en bout
 **À faire :** un scénario par rôle (saisie, soumission, approbation, rejet puis correction, facturation, report) ; résultats notés dans `docs/tests.md`.
