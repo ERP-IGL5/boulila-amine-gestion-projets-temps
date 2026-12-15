@@ -69,5 +69,7 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | ~10:55 | Power Automate | Tests du flux sur TPS-0004 (approbation) et TPS-0005 (rejet), l'étudiant décide dans Approbations | Statuts, dates et e-mail conformes |
 | ~11:10 | API Web OData | Tests RG05 (refus 400) et RG03 (modification acceptée sur une saisie Facturée, remise à 4 h) | RG03 non appliquée côté serveur, notée comme limite |
 | 11:15 | docs | Rédaction de `docs/tests.md` | 7 scénarios, 1 écart |
+| 11:30 | Rapport | Rédaction de `rapport/rapport.html` et export PDF (Microsoft Edge), 5 pages | `rapport-gestion-des-temps.pdf` |
+| 11:40 | Présentation | Création de 10 diapositives (python-pptx) | `presentation-gestion-des-temps.pptx`. Vidéo non réalisée |
 
 > Les heures précédées de « ~ » sont approximatives, notées après coup.

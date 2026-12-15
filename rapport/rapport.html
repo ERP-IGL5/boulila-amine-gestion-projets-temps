@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Rapport - Gestion de projets et des temps passés</title>
+<style>
+@page{size:A4;margin:20mm 18mm}
+body{font-family:"Segoe UI",Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#1b1b1b}
+h1{font-size:22pt;margin:0 0 4pt;color:#0b3d6e}
+h2{font-size:14pt;color:#0b3d6e;border-bottom:2px solid #0b3d6e;padding-bottom:2pt;margin-top:20pt;page-break-after:avoid}
+h3{font-size:11.5pt;margin:12pt 0 3pt;color:#14507f;page-break-after:avoid}
+table{border-collapse:collapse;width:100%;margin:6pt 0;font-size:9.5pt;page-break-inside:avoid}
+th,td{border:1px solid #9aa7b3;padding:3pt 6pt;vertical-align:top;text-align:left}
+th{background:#e6eef6}
+code,pre{font-family:Consolas,monospace;font-size:9pt;background:#f3f5f7}
+pre{padding:6pt;border:1px solid #d5dbe0;white-space:pre-wrap}
+.cover{text-align:center;padding-top:70mm;page-break-after:always}
+.cover p{margin:4pt 0;font-size:12pt}
+.sub{font-size:14pt;color:#444}
+.note{background:#fff7e0;border-left:4px solid #e0a800;padding:5pt 8pt;margin:8pt 0}
+.ok{color:#1a7f37;font-weight:600}.ko{color:#b3261e;font-weight:600}.part{color:#a15c00;font-weight:600}
+</style></head><body>
+
+<div class="cover">
+<h1>Gestion de projets et des feuilles de temps<br>avec circuit de validation et facturation</h1>
+<p class="sub">Projet individuel du module ERP (IGL5)</p>
+<p><br><b>Amine Boulila</b></p>
+<p>Plateforme : Microsoft Dataverse, Power Apps, Power Automate</p>
+<p>Dépôt : github.com/ERP-IGL5/boulila-amine-gestion-projets-temps</p>
+<p>15 décembre 2026</p>
+<p><br><i>Toutes les données utilisées sont fictives.</i></p>
+</div>
+
+<h2>1. Contexte et objectifs</h2>
+<p>NovaDev Studio est une agence de développement fictive de 6 employés qui facture ses clients au temps passé. Les heures sont suivies dans des fichiers Excel : les oublis de saisie sont fréquents, la validation par les chefs de projet passe par e-mail, la facturation prend du retard et la direction ne connaît la rentabilité d'un projet qu'à sa clôture.</p>
+<p>Le projet remplace ce fonctionnement par une solution qui couvre tout le cycle : saisie des heures sur mobile, circuit de validation traçable, imputation des heures approuvées au projet, facturation des heures approuvées et facturables, suivi de l'avancement par rapport au budget.</p>
+
+<h2>2. Analyse</h2>
+<h3>2.1 Acteurs</h3>
+<table><tr><th>Acteur</th><th>Rôle dans la solution</th></tr>
+<tr><td>Employé</td><td>Saisit, modifie et soumet ses heures</td></tr>
+<tr><td>Chef de projet</td><td>Approuve ou rejette les heures de ses projets</td></tr>
+<tr><td>Comptable / Admin</td><td>Gère les données de base et la facturation</td></tr>
+<tr><td>Système (Power Automate)</td><td>Orchestre l'approbation et notifie le résultat</td></tr></table>
+<h3>2.2 Cycle de vie d'une saisie</h3>
+<pre>Brouillon --soumettre--> Soumis --approuver--> Approuvé --facturer--> Facturé
+    ^                       |
+    +---- corriger <-- Rejeté <--rejeter--+</pre>
+<h3>2.3 Règles de gestion principales</h3>
+<table><tr><th>Réf.</th><th>Règle</th></tr>
+<tr><td>RG01 / RG02</td><td>Entre 0,25 et 12 heures par saisie, par pas de 0,25 h</td></tr>
+<tr><td>RG03</td><td>Une saisie n'est modifiable qu'au statut Brouillon ou Rejeté</td></tr>
+<tr><td>RG05</td><td>Un rejet exige un commentaire</td></tr>
+<tr><td>RG06</td><td>Une saisie approuvée est comptée dans les heures consommées du projet</td></tr>
+<tr><td>RG07</td><td>Seules les saisies approuvées et facturables sont facturées</td></tr>
+<tr><td>RG09</td><td>Chacun ne voit que les données de son rôle</td></tr></table>
+<p>Le cahier des charges complet (14 besoins fonctionnels, 9 règles de gestion, modèle de données) est dans <code>docs/cahier-des-charges.md</code>.</p>
+
+<h2>3. Architecture et choix techniques</h2>
+<p>L'énoncé prévoit Dynamics NAV comme système de back-end. J'ai retenu <b>Microsoft Dataverse</b>, la base de données de la Power Platform. Ce choix est un écart assumé par rapport à l'énoncé, justifié ainsi :</p>
+<ul><li>intégration native avec Power Apps, Power Automate et Power BI, sans passerelle ni connecteur personnalisé ;</li>
+<li>API Web OData v4 native, qui répond à l'exigence d'exposition par Web Services ;</li>
+<li>rôles de sécurité intégrés ;</li>
+<li>aucune installation locale : la solution se réimporte par simple import de solution.</li></ul>
+<table><tr><th>Élément</th><th>Valeur</th></tr>
+<tr><td>Environnement</td><td>« Gestion des temps - Dev » (version d'évaluation, Europe, Dataverse activé)</td></tr>
+<tr><td>Solution</td><td>« Gestion des temps », éditeur Amine Boulila, préfixe <code>tps</code>, exportée en version non gérée (1.0.0.1 à 1.0.0.5)</td></tr>
+<tr><td>Interfaces</td><td>Application Canvas Power Apps, flux Power Automate, API Web OData</td></tr></table>
+<div class="note">Les environnements « Développeur » ne sont pas disponibles dans le compte de l'école : un environnement d'évaluation de 30 jours est utilisé.</div>
+
+<h2>4. Réalisation</h2>
+<h3>4.1 Dataverse</h3>
+<ul><li><b>5 tables</b> : Client, Ressource, Projet, Tâche, Saisie de temps, avec numérotation automatique (<code>TPS-0001</code>, <code>PRJ-0001</code>).</li>
+<li><b>Logique métier</b> : bornes des heures (RG01, RG02), règle RG05 (commentaire obligatoire en cas de rejet, appliquée côté serveur), règle RG03 de verrouillage, colonne de cumul des heures consommées et pourcentage du budget.</li>
+<li><b>Rôles de sécurité</b> : <i>TPS Employé</i> (ses saisies uniquement), <i>TPS Chef de projet</i>, <i>TPS Comptable</i>.</li>
+<li><b>Vue « Rentabilité projet »</b> : budget, heures consommées et pourcentage du budget par projet (19 h sur 200 h, soit 10 %, pour « Refonte du site web »).</li>
+<li><b>API Web OData</b> : requêtes testées sur les projets et les saisies approuvées ou facturées (<code>dataverse/configuration/securite-odata.md</code>).</li></ul>
+<h3>4.2 Power Apps</h3>
+<p>Application Canvas pour téléphone, de 5 écrans : Accueil (boutons selon le profil), Mes saisies, Saisie / modification, À valider (ou À facturer) et Projets. L'employé saisit et soumet ; le chef de projet approuve ou rejette (avec commentaire obligatoire) ; le comptable marque les saisies approuvées comme facturées. Le profil et la ressource se choisissent à l'accueil (mode démonstration), car les comptes de démonstration distincts n'ont pas été créés.</p>
+<h3>4.3 Power Automate</h3>
+<p>Le flux <b>Approbation des heures</b>, appelable depuis Power Apps, enchaîne :</p>
+<ol><li>lecture de la saisie dans Dataverse à partir de son identifiant ;</li>
+<li>demande d'approbation « Approuver / Rejeter » ;</li>
+<li>si approuvée : statut Approuvé et date de décision ; sinon : statut Rejeté, date de décision et commentaire ;</li>
+<li>notification du résultat par e-mail (connecteur Courrier).</li></ol>
+<p>Le flux est inclus dans la solution (version 1.0.0.5).</p>
+
+<h2>5. Tests</h2>
+<p>Sept scénarios ont été exécutés le 15/12/2026 (détail dans <code>docs/tests.md</code>).</p>
+<table><tr><th>Scénario</th><th>Résultat</th></tr>
+<tr><td>Approbation d'une saisie par le flux (TPS-0004 : Approuvé, date de décision enregistrée)</td><td class="ok">Conforme</td></tr>
+<tr><td>Rejet d'une saisie par le flux (TPS-0005 : Rejeté, date et commentaire enregistrés)</td><td class="part">Conforme, réserve ci-dessous</td></tr>
+<tr><td>Notification par e-mail après la décision</td><td class="ok">Conforme</td></tr>
+<tr><td>RG05 : rejet sans commentaire refusé par le serveur (erreur 400)</td><td class="ok">Conforme</td></tr>
+<tr><td>RG03 : modification d'une saisie facturée par l'API</td><td class="ko">Non conforme</td></tr>
+<tr><td>Application : profils, navigation, saisie, approbation, rejet, facturation</td><td class="ok">Conforme (Power Apps Studio)</td></tr>
+<tr><td>Cumul des heures et pourcentage du budget</td><td class="ok">Conforme</td></tr></table>
+<p><b>Réserves.</b> (1) Le commentaire du rejet est le résumé technique de la réponse d'approbation, pas le texte saisi par l'approbateur ; il suffit d'utiliser le champ de commentaires de la réponse. (2) Le verrouillage RG03 ne protège que les formulaires et l'application : l'API accepte une modification sur une saisie facturée. Une correction côté serveur (plug-in ou flux de contrôle) est nécessaire.</p>
+
+<h2>6. Difficultés rencontrées</h2>
+<ul><li><b>Environnement de développement</b> : le type « Développeur » est indisponible, d'où l'environnement d'évaluation.</li>
+<li><b>Création du flux</b> : le panneau de création intégré à la page des solutions ne se chargeait pas ; le flux a été créé depuis Power Automate puis rattaché à la solution.</li>
+<li><b>Connexions</b> : l'authentification Dataverse et l'acceptation des conditions du connecteur Courrier (SendGrid) ont dû être faites manuellement.</li>
+<li><b>Lien utilisateur système</b> : la colonne Approbateur pointe vers l'utilisateur système, ce qui a imposé de ne pas la renseigner depuis l'application.</li></ul>
+
+<h2>7. Bilan et limites</h2>
+<table><tr><th>Exigence</th><th>État</th></tr>
+<tr><td>Données métier centralisées, règles de gestion, sécurité par rôles</td><td class="ok">Réalisé</td></tr>
+<tr><td>Application mobile de saisie et de validation</td><td class="ok">Réalisé (5 écrans)</td></tr>
+<tr><td>Circuit d'approbation avec notification</td><td class="ok">Réalisé et testé</td></tr>
+<tr><td>Web Services</td><td class="ok">API OData native testée</td></tr>
+<tr><td>Facturation</td><td class="part">Partiel : passage au statut Facturé, sans génération d'un document de facture</td></tr>
+<tr><td>Relance hebdomadaire et alerte budget</td><td class="ko">Non réalisés (décrits comme évolutions)</td></tr>
+<tr><td>Branche « en cas d'échec » des flux</td><td class="ko">Non réalisée</td></tr>
+<tr><td>Tableau de bord Power BI (bonus)</td><td class="ko">Non réalisé</td></tr>
+<tr><td>Boutons de l'application branchés sur le flux</td><td class="ko">Non réalisé (les boutons modifient directement le statut)</td></tr></table>
+<h3>Perspectives</h3>
+<ol><li>Appeler le flux depuis le bouton Soumettre de l'application et désigner automatiquement le chef de projet comme approbateur.</li>
+<li>Appliquer RG03 côté serveur.</li>
+<li>Ajouter la relance du vendredi et l'alerte à 80 % du budget.</li>
+<li>Générer la facture (document) à partir des saisies approuvées et facturables.</li>
+<li>Créer des comptes de démonstration par rôle et publier le tableau de bord Power BI.</li></ol>
+
+<h2>8. Suivi du projet et livrables</h2>
+<p>Le projet est suivi sur GitHub : Kanban, issues (#6 à #13) rattachées à une échéance « Remise du projet », une branche et une pull request par étape, un journal de bord (<code>docs/journal-de-bord.md</code>) tenu au fil des actions et un plan d'exécution. Les dates des commits sont celles de la réalisation.</p>
+<table><tr><th>Livrable</th><th>Emplacement</th></tr>
+<tr><td>Solution Dataverse exportée (1.0.0.5)</td><td><code>dataverse/solution/</code></td></tr>
+<tr><td>Application et documentation Power Apps</td><td><code>powerapps/</code></td></tr>
+<tr><td>Flux Power Automate</td><td><code>powerautomate/</code></td></tr>
+<tr><td>Cahier des charges, tests, journal</td><td><code>docs/</code></td></tr>
+<tr><td>Rapport, présentation</td><td><code>rapport/</code>, <code>presentation/</code></td></tr></table>
+<p>Ressources : documentation Microsoft Learn sur Dataverse, les applications Canvas et Power Automate (approbations).</p>
+</body></html>
