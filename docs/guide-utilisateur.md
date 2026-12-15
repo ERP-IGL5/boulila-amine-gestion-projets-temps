@@ -2,6 +2,10 @@
 
 Application Power Apps « Gestion des temps » (téléphone). Les données sont fictives. En mode démonstration, on choisit sa ressource et son profil sur l'écran d'accueil (voir `powerapps/README.md`).
 
+Une saisie passe par les statuts suivants :
+
+![Cycle de vie](diagrammes/images/etats-cycle-de-vie.png)
+
 ## Parcours de l'employé
 
 1. **Accueil** : choisir sa ressource et le profil « Employé ».
