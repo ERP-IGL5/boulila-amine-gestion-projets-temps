@@ -48,4 +48,19 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | ~22:40 | Documentation | `dataverse/configuration/securite-odata.md`, section OData du README Dataverse | |
 | 22:43 | Power Apps > Solutions | Publication puis export **non géré** de la solution (version 1.0.0.3) | `GestionDesTemps_1_0_0_3.zip` (46 Ko) ajouté. Les 3 rôles TPS sont dans l'export |
 
+| ~23:00 | GitHub | PR #20 fusionnée, Issue #7 terminée. Branche `powerapps/application`, Issue #8 lancée | |
+| ~23:05 | Power Apps Studio | Application Canvas **Gestion des temps** (téléphone) créée dans la solution. Écrans Accueil (mode démo : ressource et profil), Mes saisies, Saisie | Formules en syntaxe française (`;`, `;;`) |
+| ~23:30 | Power Apps Studio | Écran **À valider** : galerie filtrée selon le profil, boutons Approuver, Rejeter (RG05) et Marquer comme facturée | Erreurs corrigées : `tps_approbateur` pointe vers l'utilisateur système (retiré), `.Text` au lieu de `.Value` |
+| ~23:50 | Power Apps Studio | Écran **Projets** : numéro, client, statut, heures et % du budget | 19 h / 200 h (10 %) sur Refonte du site web, conforme au cumul |
+
+## 15/12/2026
+
+| Heure | Outil | Action | Résultat |
+|---|---|---|---|
+| ~09:20 | Power Apps Studio | 4 boutons de navigation sur l'accueil (2 visibles seulement hors profil Employé) | Une première série de propriétés appliquée par erreur à l'écran a été remise aux valeurs par défaut |
+| ~09:30 | Power Apps Studio | Listes Ressource et Profil passées en sélection unique, OnChange de Profil renseigné | Le changement de profil met bien à jour les boutons |
+| ~09:33 | Power Apps Studio (aperçu) | Tests : profils Employé et Comptable, navigation Projets et À facturer | Conformes (détail dans `powerapps/README.md`) |
+| 09:36 | Power Apps Studio | Enregistrement puis publication de l'application | Publiée |
+| 09:42 | Power Apps > Solutions | Publication puis export **non géré** de la solution (version 1.0.0.4) | `GestionDesTemps_1_0_0_4.zip` (219 Ko) ajouté. L'application se trouve dans `CanvasApps/` (fichier `.msapp`) |
+
 > Les heures précédées de « ~ » sont approximatives, notées après coup.

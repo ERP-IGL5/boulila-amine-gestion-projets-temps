@@ -67,7 +67,7 @@ Chaque étape correspond à une Issue du Kanban **Suivi du projet - Gestion de p
 
 ### 7. Power Apps
 **À faire :** écrans Accueil, Mes saisies, Saisie / modification, À valider, Projets ; CRUD complet ; affichage selon le rôle ; mise en page tablette ; contrôles nommés (`galSaisies`, `frmSaisie`, `btnSoumettre`…).
-**Résultat :** `.msapp` et captures dans `powerapps/`.
+**Résultat (15/12/2026) :** application Canvas de 5 écrans publiée et incluse dans la solution 1.0.0.4. Affichage selon le profil (mode démo : choix de la ressource et du profil à l'accueil). Documentation dans `powerapps/README.md`.
 
 ### 8. Power Automate
 **À faire :**
