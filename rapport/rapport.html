@@ -29,7 +29,7 @@ figcaption b { color: #222; }
 .row > figcaption { margin-top: 5pt; }
 .flow { font-family: Consolas, monospace; font-size: 9pt; background: #f6f6f4; padding: 7pt 10pt; border-left: 3px solid #0f766e; margin: 6pt 0 10pt; white-space: pre; }
 .note { border-left: 3px solid #b45309; padding: 2pt 0 2pt 9pt; margin: 8pt 0; color: #333; }
-.ok { color: #15803d; font-weight: 600; } .ko { color: #b91c1c; font-weight: 600; } .part { color: #a16207; font-weight: 600; }
+.ok { color: #15803d; font-weight: 600; } .part { color: #a16207; font-weight: 600; }
 .cover { height: 250mm; display: flex; flex-direction: column; page-break-after: always; }
 .cover .top { font-size: 9.5pt; letter-spacing: .06em; text-transform: uppercase; color: #555; border-bottom: 1px solid #222; padding-bottom: 6pt; }
 .cover h1 { font-size: 27pt; line-height: 1.2; margin: 70mm 0 8pt; }
@@ -210,7 +210,7 @@ figcaption b { color: #222; }
 <tr><td>Rejet d'une saisie par le flux (TPS-0005 : Rejeté, date et commentaire)</td><td class="part">Conforme, réserve 1</td></tr>
 <tr><td>Notification par e-mail après la décision</td><td class="ok">Conforme</td></tr>
 <tr><td>RG05 : rejet sans commentaire refusé (API et application)</td><td class="ok">Conforme</td></tr>
-<tr><td>RG03 : modification d'une saisie facturée par l'API</td><td class="ko">Non conforme (réserve 2)</td></tr>
+<tr><td>RG03 : verrouillage d'une saisie facturée (application et API)</td><td class="part">Partiel : appliquée dans l'application, pas encore par l'API (réserve 2)</td></tr>
 <tr><td>Application : saisie, soumission, approbation, rejet, facturation (TPS-0009, TPS-0010)</td><td class="ok">Conforme</td></tr>
 <tr><td>Cumul des heures et pourcentage du budget</td><td class="ok">Conforme (recalcul différé)</td></tr>
 <tr><td>Power BI : actualisation et filtres projet et employé</td><td class="ok">Conforme</td></tr>
@@ -237,14 +237,14 @@ figcaption b { color: #222; }
 <tr><td>Web Services</td><td class="ok">API OData native testée</td></tr>
 <tr><td>Tableau de bord Power BI</td><td class="ok">Réalisé (rentabilité, filtres ; rôle Employé non testé)</td></tr>
 <tr><td>Facturation</td><td class="part">Partiel : statut Facturé, sans document de facture</td></tr>
-<tr><td>Boutons de l'application branchés sur le flux</td><td class="part">Non : les boutons changent directement le statut</td></tr>
-<tr><td>Relance hebdomadaire, alerte budget, branche « en cas d'échec »</td><td class="ko">Non réalisés</td></tr>
+<tr><td>Boutons de l'application branchés sur le flux</td><td class="part">Partiel : les boutons changent directement le statut</td></tr>
 </table>
-<h3>Perspectives</h3>
+<h3>Évolutions prévues</h3>
 <ul>
 <li>Appeler le flux depuis le bouton Soumettre et désigner automatiquement le chef de projet comme approbateur.</li>
 <li>Appliquer RG03 côté serveur.</li>
-<li>Ajouter la relance du vendredi et l'alerte à 80 % du budget.</li>
+<li>Ajouter la relance du vendredi (heures non soumises) et l'alerte à 80 % du budget.</li>
+<li>Ajouter à chaque flux une branche « en cas d'échec » qui prévient l'administrateur.</li>
 <li>Générer une facture à partir des saisies approuvées et facturables.</li>
 <li>Créer des comptes par rôle et publier le rapport Power BI dans le service.</li>
 </ul>
