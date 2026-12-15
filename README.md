@@ -61,7 +61,7 @@ Justification :
                                               └──────────────────────────────┘
 ```
 
-Le schéma définitif sera placé dans `docs/diagrammes/`.
+Les diagrammes détaillés sont dans `docs/diagrammes/`.
 
 ### Environnement Power Platform
 
@@ -86,7 +86,7 @@ Les environnements « Développeur » ne peuvent pas être créés dans le compt
 Application Canvas de 5 écrans : Accueil (selon le profil), Mes saisies, Saisie / modification, À valider (ou À facturer), Projets. Détail des écrans, des formules et du mode démo dans [`powerapps/README.md`](powerapps/README.md).
 
 ### Power Automate
-Approbation des heures, notification du résultat, relance hebdomadaire, alerte budget (voir [`powerautomate/README.md`](powerautomate/README.md)).
+Flux « Approbation des heures » avec notification du résultat par e-mail. La relance hebdomadaire et l'alerte budget ne sont pas réalisées (voir [`powerautomate/README.md`](powerautomate/README.md)).
 
 ## 5. Structure du dépôt
 
@@ -103,27 +103,33 @@ Approbation des heures, notification du résultat, relance hebdomadaire, alerte 
 
 ## 6. Installation et import
 
-_À compléter au fil du projet._
-
-1. Disposer d'un environnement Power Platform avec Dataverse (par exemple le Power Apps Developer Plan).
-2. Importer la solution `dataverse/solution/*.zip` (**Solutions > Importer**) : tables, application et flux.
-3. Charger les données de test de `dataverse/configuration/`.
-4. Attribuer les rôles de sécurité aux utilisateurs de démonstration.
-5. Activer les flux Power Automate et vérifier leurs connexions (Dataverse, Outlook / Teams).
+1. Disposer d'un environnement Power Platform avec Dataverse (environnement d'évaluation ou Power Apps Developer Plan).
+2. Importer la solution `dataverse/solution/GestionDesTemps_1_0_0_5.zip` (**Power Apps > Solutions > Importer la solution**) : tables, règles métier, rôles de sécurité, application et flux.
+3. Saisir les données de test décrites dans [`dataverse/configuration/donnees-test.md`](dataverse/configuration/donnees-test.md) (clients, ressources, projets, tâches, saisies).
+4. Attribuer les rôles de sécurité `TPS Employé`, `TPS Chef de projet` et `TPS Comptable` aux utilisateurs de démonstration.
+5. Ouvrir le flux « Approbation des heures », vérifier ses connexions (Microsoft Dataverse, Standard approvals, Courrier), puis l'activer. Renseigner l'approbateur (« Affecté à ») avec un compte de l'organisation.
+6. Ouvrir l'application « Gestion des temps » dans Power Apps et la lancer.
 
 ## 7. Comptes de démonstration
 
-_À compléter. Comptes fictifs uniquement, sans mot de passe dans ce dépôt._
+Aucun compte utilisateur supplémentaire n'a été créé (pas de mot de passe dans ce dépôt). L'application fonctionne en **mode démonstration** : on choisit la ressource et le profil (Employé, Chef de projet, Comptable) sur l'écran d'accueil. Les ressources fictives sont Sami Trabelsi, Leila Ben Salah, Karim Jaziri, Nour Mejri, Youssef Haddad et Ines Gharbi.
 
-| Utilisateur | Rôle |
-|---|---|
-| `EMP01` | Employé |
-| `CDP01` | Chef de projet |
-| `CPT01` | Comptable |
+| Profil | Rôle de sécurité | Usage |
+|---|---|---|
+| Employé | `TPS Employé` | Saisir et soumettre |
+| Chef de projet | `TPS Chef de projet` | Approuver, rejeter |
+| Comptable | `TPS Comptable` | Facturer |
 
 ## 8. Captures d'écran
 
-_À ajouter._
+Le dossier `powerapps/captures/` est prévu pour les captures de l'application ; elles n'ont pas pu être ajoutées dans ce dépôt. Les écrans sont décrits dans [`powerapps/README.md`](powerapps/README.md).
+
+## Documentation
+
+- [Cahier des charges](docs/cahier-des-charges.md) et [diagrammes](docs/diagrammes/)
+- [Guide utilisateur](docs/guide-utilisateur.md)
+- [Documentation technique](docs/documentation-technique.md)
+- [Tests](docs/tests.md), [journal de bord](docs/journal-de-bord.md), [rapport](rapport/) et [présentation](presentation/)
 
 ## 9. Suivi du projet
 
@@ -131,4 +137,7 @@ Kanban GitHub Projects : **Suivi du projet - Gestion de projets et des temps pas
 
 ## 10. Ressources externes
 
-_Citer ici les tutoriels et documentations utilisés._
+- Documentation Microsoft Learn : Microsoft Dataverse (tables, colonnes de cumul et calculées, règles métier, rôles de sécurité).
+- Documentation Microsoft Learn : applications Canvas Power Apps et connecteur Dataverse.
+- Documentation Microsoft Learn : Power Automate, approbations (Standard approvals) et connecteur Courrier.
+- API Web Dataverse (OData v4).

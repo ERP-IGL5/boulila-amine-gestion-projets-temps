@@ -71,5 +71,6 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | 11:15 | docs | Rédaction de `docs/tests.md` | 7 scénarios, 1 écart |
 | 11:30 | Rapport | Rédaction de `rapport/rapport.html` et export PDF (Microsoft Edge), 5 pages | `rapport-gestion-des-temps.pdf` |
 | 11:40 | Présentation | Création de 10 diapositives (python-pptx) | `presentation-gestion-des-temps.pptx`. Vidéo non réalisée |
+| 12:00 | Documentation | Guide utilisateur, documentation technique, README (installation, comptes de démonstration, sources) | Sections « À compléter » du README remplies ; captures non ajoutées |
 
 > Les heures précédées de « ~ » sont approximatives, notées après coup.
