@@ -4,7 +4,7 @@ Tableau de bord Power BI Desktop : `tableau-de-bord.pbix`.
 
 ## Source de données
 
-Connecteur **Dataverse** (mode Importer) sur l'environnement « Gestion des temps - Dev » (`org47c35f5c.crm4.dynamics.com`). Cinq tables chargées : `tps_client`, `tps_projet`, `tps_ressource`, `tps_saisietemps`, `tps_tache`. Les relations ont été détectées automatiquement par Power BI.
+Connecteur **Dataverse** (mode Importer) sur l'environnement « Gestion des temps - Dev » (`org47c35f5c.crm4.dynamics.com`). Cinq tables chargées : `tps_client`, `tps_projet`, `tps_ressource`, `tps_saisietemps`, `tps_tache`. Les relations ont été détectées automatiquement par Power BI, puis corrigées : entre `tps_saisietemps` et `tps_ressource`, la relation active est la ressource qui a saisi. La relation du chef de projet (`tps_projet` vers `tps_ressource`) est désactivée, car elle faisait calculer le coût avec le taux du chef de projet.
 
 > La connexion utilise le compte de l'étudiant : pour actualiser les données, il faut s'authentifier à nouveau dans Power BI Desktop.
 
