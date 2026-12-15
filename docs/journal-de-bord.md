@@ -72,5 +72,6 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | 11:30 | Rapport | Rédaction de `rapport/rapport.html` et export PDF (Microsoft Edge), 5 pages | `rapport-gestion-des-temps.pdf` |
 | 11:40 | Présentation | Création de 10 diapositives (python-pptx) | `presentation-gestion-des-temps.pptx`. Vidéo non réalisée |
 | 12:00 | Documentation | Guide utilisateur, documentation technique, README (installation, comptes de démonstration, sources) | Sections « À compléter » du README remplies ; captures non ajoutées |
+| 12:05 | Power BI Desktop | Connexion Dataverse (authentification par l'étudiant), chargement des 5 tables, mesures DAX (heures validées, revenu, coût, marge) et 4 visuels | `powerbi/tableau-de-bord.pbix` ; première formule fausse (colonne `Statut` au lieu de `tps_statut`), corrigée |
 
 > Les heures précédées de « ~ » sont approximatives, notées après coup.
