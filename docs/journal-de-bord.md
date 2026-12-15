@@ -78,5 +78,6 @@ Chaque action réalisée sur le projet, dans l'ordre : heure, outil, action, ré
 | 17:00 | Power BI Desktop | Relation active saisie → ressource activée, relation projet → chef de projet désactivée (le coût utilisait le taux du chef de projet) ; enregistrement des filtres | Coût 1 050 € au lieu de 1 530 €, marge 53 % |
 | ~17:05 | Captures | Écrans de l'application, flux, Power BI. Pendant ce passage, le script a soumis TPS-0007 (Ines) pour remplir l'écran « À valider » | TPS-0007 au statut Soumis |
 | 17:10 | Rapport, présentation, vidéo | Rapport refait avec captures (12 pages), présentation de 12 diapositives, montage de la vidéo (5 min 30) | `rapport/`, `presentation/` |
+| 17:30 | Conception | Diagrammes dessinés en SVG (cas d'utilisation, BPMN, cycle de vie, modèle de données, architecture, séquence) ; sources Mermaid ajoutées pour l'architecture et la séquence | `docs/diagrammes/images/`, partie « Conception » du rapport (16 pages) et 6 diapositives |
 
 > Les heures précédées de « ~ » sont approximatives, notées après coup.

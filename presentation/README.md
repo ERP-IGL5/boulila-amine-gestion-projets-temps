@@ -1,6 +1,6 @@
 # presentation
 
-- `presentation-gestion-des-temps.pptx` : support de soutenance (12 diapositives, captures réelles).
+- `presentation-gestion-des-temps.pptx` : support de soutenance (16 diapositives : diagrammes de conception et captures réelles).
 - `demo-gestion-des-temps.mp4` : vidéo de démonstration (5 min 30, 1920×1080, sans son, sous-titres incrustés).
 
 ## Contenu de la vidéo

@@ -1,5 +1,7 @@
 # Processus métier : saisie, validation et facturation des temps
 
+![Processus BPMN](images/bpmn-processus.png)
+
 Représentation de type BPMN : un couloir par acteur, les événements de début et de fin en cercles, les tâches en rectangles, les passerelles (décisions) en losanges.
 
 ```mermaid
@@ -82,6 +84,8 @@ flowchart LR
 ```
 
 ## Cycle de vie d'une saisie de temps
+
+![Cycle de vie](images/etats-cycle-de-vie.png)
 
 ```mermaid
 stateDiagram-v2
