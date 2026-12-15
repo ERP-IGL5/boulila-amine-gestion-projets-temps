@@ -90,7 +90,7 @@ Chaque flux a une branche « run after : has failed » qui prévient l'administr
 **À faire :** rapport PDF dans `rapport/`, slides dans `presentation/`, vidéo de 5 à 8 minutes montrant le processus complet.
 
 ### 12. Bonus Power BI
-**Résultat (15/12/2026) :** tableau de bord `powerbi/tableau-de-bord.pbix` (4 visuels, mesures de rentabilité). Filtrage par utilisateur non réalisé. Détail dans `powerbi/README.md`.
+**Résultat (15/12/2026) :** tableau de bord `powerbi/tableau-de-bord.pbix` (page « Suivi des temps et rentabilité » : 5 cartes, tableau, 3 graphiques, segments projet/employé, bouton d'effacement). Rôle de sécurité « Employé » défini mais non testé. Détail dans `powerbi/README.md`.
 
 ## Règles de travail
 

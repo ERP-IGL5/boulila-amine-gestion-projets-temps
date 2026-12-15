@@ -20,20 +20,29 @@ Seules les saisies **Approuvé** (932870002) et **Facturé** (932870004) sont co
 | Marge | `[Revenu] - [Coût]` |
 | Marge % | `DIVIDE([Marge], [Revenu])` |
 
-## Page « Page 1 »
+## Page « Suivi des temps et rentabilité » (1280×720)
 
-| Visuel | Contenu |
+| Zone | Contenu |
 |---|---|
-| Barres par projet | Heures saisies et heures validées, par projet |
+| Titre | « Suivi des temps et rentabilité des projets » |
+| Barre latérale gauche | Segments « Nom du projet » et « Nom complet » (employé), bouton « Effacer tous les segments » |
+| 5 cartes | Heures validées, Revenu, Coût, Marge, Marge % |
 | Tableau de rentabilité | Projet, heures validées, coût, marge, marge %, revenu |
+| Barres par projet | Heures saisies et heures validées, par projet |
 | Barres par employé | Heures validées par ressource |
 | Colonnes par mois | Heures validées par mois de saisie |
 
+Couleur principale : vert sarcelle `#0F766E`, barre latérale `#E6F2F0`.
+
 Valeurs lues le 15/12/2026 : 27 h validées, revenu 2 430, coût 1 215, marge 50 %.
+
+## Sécurité au niveau des lignes
+
+Rôle **Employé** sur la table `tps_ressource` : `[Email] = USERPRINCIPALNAME()`. Chaque utilisateur ne voit que ses propres heures.
 
 ## Limites
 
-- Une seule page, sans segments (filtres) ni mise en forme avancée.
-- Le filtrage par utilisateur (sécurité au niveau des lignes) n'est pas réalisé.
-- Les données sont fictives et peu nombreuses (8 saisies) : les graphiques sont volontairement simples.
+- Le rôle « Employé » est défini mais n'a pas été testé (« Afficher comme rôle ») : il ne s'applique qu'après publication dans le service Power BI, et les e-mails des ressources doivent correspondre aux comptes des utilisateurs.
+- La légende du graphique par projet affiche encore « Somme de Heures ».
+- Les données sont fictives et peu nombreuses (8 saisies) : les graphiques restent simples.
 - Pas de capture d'écran du tableau de bord dans le dépôt.
